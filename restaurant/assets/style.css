@@ -128,6 +128,24 @@ p:last-child { margin-bottom: 0; }
 
 .btn-sm { padding: 11px 18px; font-size: 9.5px; }
 
+/* Nav CTA. A solid brass block fought the hairline rules and the wide
+   tracking around it, so it is a brass hairline that fills on hover.
+   Swap the two rules below if you want the solid version back. */
+.btn-brass {
+  background: transparent;
+  border-color: var(--brass);
+  color: var(--brass);
+  /* Wide tracking leaves a trailing space after the last letter, which
+     makes the label sit left of centre. Take it back off the right. */
+  padding: 11px calc(24px - 0.24em) 11px 24px;
+  letter-spacing: 0.24em;
+}
+.btn-brass:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #17130c;
+}
+
 /* ---------- nav ---------- */
 
 .nav {
@@ -150,12 +168,30 @@ p:last-child { margin-bottom: 0; }
   padding: 0 var(--pad);
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The seal turns by one seat (22.5°) on hover — a small nod to the
+   sixteen-seat counter the mark is drawn from. */
+.brand-mark {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  transition: transform 0.7s var(--ease);
+}
+.brand:hover .brand-mark { transform: rotate(22.5deg); }
+
 .wordmark {
   font-family: var(--serif);
-  font-size: 27px;
+  font-size: 26px;
   letter-spacing: 0.34em;
   line-height: 1;
-  padding-left: 0.34em;
 }
 
 .nav-links { display: flex; gap: clamp(16px, 2.2vw, 34px); align-items: center; }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="SEIZE">
+  <circle cx="24" cy="24" r="22.4" fill="none" stroke="#c8a25a" stroke-width="1.1"/>
+  <circle cx="24" cy="24" r="18.9" fill="none" stroke="#c8a25a" stroke-width="0.5" opacity="0.4"/>
+  <path d="M31.4 16.4C31.4 13.2 17 12.6 17 18.4C17 23.6 31.4 23.4 31.4 29.6C31.4 35.4 17 34.8 17 31.6"
+        fill="none" stroke="#c8a25a" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
