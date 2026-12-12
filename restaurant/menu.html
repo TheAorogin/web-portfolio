@@ -6,240 +6,313 @@
 <title>The menu — SEIZE</title>
 <meta name="description" content="Twelve courses, written each morning. Filter by dietary need and see the wine pairing for every course.">
 <meta name="theme-color" content="#0e0d0c">
+<script>document.documentElement.classList.add('js');</script>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
-<body>
+<body class="bg-ink font-sans text-bone">
 
-<nav class="nav">
-  <div class="nav-in">
-    <a class="brand" data-magnetic="4" href="index.html" aria-label="SEIZE — home">
-      <img class="brand-mark" src="assets/mark.svg" alt="" width="30" height="30">
-      <span class="wordmark">SEIZE</span>
+<a href="#courses" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brass focus:px-4 focus:py-2 focus:text-ink">Skip to the menu</a>
+
+<!-- ───────────── nav ───────────── -->
+<header class="sticky top-0 z-40 border-b border-line bg-ink/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-6 px-5 md:px-[clamp(20px,5vw,68px)]">
+
+    <a class="brand group inline-flex items-center gap-[13px] text-bone no-underline" data-magnetic="4" href="index.html" aria-label="SEIZE — home">
+      <img class="block h-[30px] w-[30px] transition-transform duration-700 ease-out-quart group-hover:rotate-[22.5deg]" src="assets/mark.svg" alt="" width="30" height="30">
+      <span class="font-display text-[26px] leading-none tracking-[0.34em]">SEIZE</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-      <a href="menu.html" aria-current="page">The menu</a>
-      <a href="visit.html">Visit</a>
-      <a href="visit.html#private">Private dining</a>
-      <a class="btn btn-sm btn-brass" data-magnetic="6" href="reserve.html">Reserve</a>
-    </div>
-  </div>
-</nav>
 
-<header class="sec-tight" style="padding-top:clamp(40px,5vw,72px)">
-  <div class="wrap">
-    <p class="label" style="margin-bottom:18px">The menu</p>
-    <h1 class="h2" style="max-width:18ch">Twelve courses, written this morning.</h1>
-    <p class="lede" style="margin-top:22px">This is tonight's menu, not a sample. It changes when the market does. Filter it by what you do and do not eat — the kitchen writes around anything you tell us when you book.</p>
+    <button class="nav-toggle flex flex-col gap-[5px] bg-transparent p-2 md:hidden" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <span class="block h-px w-[22px] bg-bone"></span>
+      <span class="block h-px w-[22px] bg-bone"></span>
+      <span class="block h-px w-[22px] bg-bone"></span>
+    </button>
+
+    <nav class="nav-links absolute left-0 right-0 top-[76px] hidden flex-col gap-0 border-b border-line bg-ink px-5 pb-5 pt-2 md:static md:flex md:flex-row md:items-center md:gap-[clamp(16px,2.2vw,34px)] md:border-0 md:bg-transparent md:p-0" id="navLinks" aria-label="Primary">
+      <a class="border-b border-line-soft py-3 font-sans text-[10.5px] uppercase text-bone no-underline transition-colors duration-300 hover:text-brass md:border-0 md:py-0" style="letter-spacing:.2em" href="menu.html" aria-current="page">The menu</a>
+      <a class="border-b border-line-soft py-3 font-sans text-[10.5px] uppercase text-muted no-underline transition-colors duration-300 hover:text-bone md:border-0 md:py-0" style="letter-spacing:.2em" href="visit.html">Visit</a>
+      <a class="border-b border-line-soft py-3 font-sans text-[10.5px] uppercase text-muted no-underline transition-colors duration-300 hover:text-bone md:border-0 md:py-0" style="letter-spacing:.2em" href="visit.html#private">Private dining</a>
+      <a class="btn btn-sm btn-brass mt-4 w-full md:mt-0 md:w-auto" data-magnetic="6" href="reserve.html">Reserve</a>
+    </nav>
   </div>
 </header>
 
-<section class="sec-tight" style="padding-top:clamp(26px,3vw,40px)">
-  <div class="wrap">
+<main>
 
-    <div class="filterbar">
-      <div class="chips" id="chips">
-        <button class="chip on" data-filter="all" type="button">All twelve</button>
-        <button class="chip" data-filter="vegetarian" type="button">Vegetarian</button>
-        <button class="chip" data-filter="vegan" type="button">Vegan</button>
-        <button class="chip" data-filter="gluten-free" type="button">Gluten free</button>
-        <button class="chip" data-filter="fish" type="button">Fish</button>
-        <button class="chip" data-filter="meat" type="button">Meat</button>
-      </div>
-      <label class="search">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
-        <input id="q" type="search" placeholder="Search an ingredient" aria-label="Search the menu">
-      </label>
+  <!-- ───────────── header ───────────── -->
+  <header class="px-5 pb-10 pt-[clamp(48px,6vw,88px)] md:px-[clamp(20px,5vw,68px)]">
+    <div class="mx-auto max-w-[1240px]">
+      <p class="rv eyebrow">The menu · Written at eleven</p>
+      <h1 class="rv mt-6 max-w-[20ch] font-display text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[0.98] tracking-[-0.02em] text-bone" style="--i:1">
+        Twelve courses,<br><span class="text-brass">written this morning.</span>
+      </h1>
+      <p class="rv mt-8 max-w-[62ch] text-[15.5px] leading-[1.75] text-muted" style="--i:2">
+        This is tonight's menu, not a sample. It changes when the market does. Filter it by what you do and do not eat — the kitchen writes around anything you tell us when you book.
+      </p>
     </div>
+  </header>
 
-    <p class="count" id="count">&nbsp;</p>
+  <!-- ───────────── filter bar ─────────────
+       Sticks under the nav: twelve rows is a long scroll, and the filter
+       is the only reason you would want to look at it twice. -->
+  <div class="sticky top-[76px] z-30 border-y border-line bg-ink/95 backdrop-blur-sm">
+    <div class="mx-auto max-w-[1240px] px-5 py-4 md:px-[clamp(20px,5vw,68px)]">
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
 
-    <div class="courses" id="courses">
-
-      <article class="course" data-tags="vegetarian gluten-free">
-        <span class="n">01</span>
-        <div>
-          <h3 class="h4">Sourdough, cultured butter, ogbono</h3>
-          <p>Baked at four this morning. The butter is cultured for three days; the ogbono is toasted and ground over the top.</p>
-          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+        <div class="flex flex-wrap gap-2" id="chips">
+          <button class="chip on" data-filter="all" type="button">All twelve</button>
+          <button class="chip" data-filter="vegetarian" type="button">Vegetarian</button>
+          <button class="chip" data-filter="vegan" type="button">Vegan</button>
+          <button class="chip" data-filter="gluten-free" type="button">Gluten free</button>
+          <button class="chip" data-filter="fish" type="button">Fish</button>
+          <button class="chip" data-filter="meat" type="button">Meat</button>
         </div>
-        <div class="pair">Pairing<b>Champagne, Blanc de Blancs</b></div>
-      </article>
 
-      <article class="course" data-tags="fish gluten-free">
-        <span class="n">02</span>
-        <div>
-          <h3 class="h4">Oyster, hibiscus, finger lime</h3>
-          <p>From the lagoon, opened to order. A hibiscus mignonette that is sharper than you expect, and finger lime from the garden.</p>
-          <div class="tags"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Muscadet, Loire</b></div>
-      </article>
-
-      <article class="course" data-tags="fish">
-        <span class="n">03</span>
-        <div>
-          <h3 class="h4">Snapper, brown butter, scotch bonnet</h3>
-          <p>Line-caught off Tarkwa Bay. Brown butter, capers, and just enough bonnet to make you reach for the wine.</p>
-          <div class="tags"><span class="tag">Fish</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Chenin, Swartland</b></div>
-      </article>
-
-      <article class="course" data-tags="meat gluten-free">
-        <span class="n">04</span>
-        <div>
-          <h3 class="h4">Short rib, palm wine, pounded yam</h3>
-          <p>Six hours in palm wine and tomato, reduced until it coats. Pounded yam croquettes, fried to order.</p>
-          <div class="tags"><span class="tag">Beef</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Syrah, Stellenbosch</b></div>
-      </article>
-
-      <article class="course" data-tags="vegetarian gluten-free">
-        <span class="n">05</span>
-        <div>
-          <h3 class="h4">Egusi, bitter leaf, smoked butter</h3>
-          <p>Egusi ground coarse rather than fine, so it keeps texture. Bitter leaf blanched three times. Smoked butter instead of palm oil.</p>
-          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Rioja Blanco, Reserva</b></div>
-      </article>
-
-      <article class="course" data-tags="fish gluten-free">
-        <span class="n">06</span>
-        <div>
-          <h3 class="h4">Prawn, coconut, scotch bonnet oil</h3>
-          <p>Tiger prawns grilled over charcoal, a coconut sauce reduced to a glaze, and a bonnet oil we make weekly.</p>
-          <div class="tags"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Grüner Veltliner, Wachau</b></div>
-      </article>
-
-      <article class="course" data-tags="meat">
-        <span class="n">07</span>
-        <div>
-          <h3 class="h4">Goat, efo, aged pepper</h3>
-          <p>Shoulder, cooked down and pressed, then roasted hard. Efo shredded through it at the last moment.</p>
-          <div class="tags"><span class="tag">Goat</span></div>
-        </div>
-        <div class="pair">Pairing<b>Nebbiolo, Langhe</b></div>
-      </article>
-
-      <article class="course" data-tags="vegetarian">
-        <span class="n">08</span>
-        <div>
-          <h3 class="h4">Plantain, aged cheese, uziza</h3>
-          <p>Plantain three ways — roasted, dried, and as a thin crisp. Aged cheese from a farm outside Abeokuta.</p>
-          <div class="tags"><span class="tag">Vegetarian</span></div>
-        </div>
-        <div class="pair">Pairing<b>Sauternes, half bottle</b></div>
-      </article>
-
-      <article class="course" data-tags="vegetarian gluten-free">
-        <span class="n">09</span>
-        <div>
-          <h3 class="h4">Garden, cured egg, stem dressing</h3>
-          <p>Whatever came up that morning, cured yolk, and a dressing made from the stems we would otherwise throw away.</p>
-          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Assyrtiko, Santorini</b></div>
-      </article>
-
-      <article class="course" data-tags="vegan gluten-free">
-        <span class="n">10</span>
-        <div>
-          <h3 class="h4">Mango, lime leaf, coconut sorbet</h3>
-          <p>The first course of the end. Mango from the north, lime leaf steeped into the syrup, sorbet churned at six.</p>
-          <div class="tags"><span class="tag">Vegan</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Riesling, Kabinett</b></div>
-      </article>
-
-      <article class="course" data-tags="vegetarian">
-        <span class="n">11</span>
-        <div>
-          <h3 class="h4">Chocolate, palm sugar, sea salt</h3>
-          <p>Seventy per cent, from a maker in Akure. Palm sugar caramel underneath, salt on top, nothing else.</p>
-          <div class="tags"><span class="tag">Vegetarian</span></div>
-        </div>
-        <div class="pair">Pairing<b>Tawny Port, ten year</b></div>
-      </article>
-
-      <article class="course" data-tags="vegetarian gluten-free">
-        <span class="n">12</span>
-        <div>
-          <h3 class="h4">Zobo, hibiscus, wild honey</h3>
-          <p>Served cold in a small glass, as a last thing. Wild honey from Jos, and a hibiscus infusion made the day before.</p>
-          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
-        </div>
-        <div class="pair">Pairing<b>Nothing. On purpose.</b></div>
-      </article>
-
-    </div>
-
-    <div class="pricing">
-      <div>
-        <p class="label">The menu</p>
-        <b>₦95,000</b>
-        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">per person, twelve courses</p>
+        <label class="group flex min-w-[220px] flex-1 items-center gap-3 border-b border-line pb-2 transition-colors duration-300 focus-within:border-brass md:max-w-[260px] md:flex-none">
+          <svg class="shrink-0 text-faint transition-colors duration-300 group-focus-within:text-brass" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+          <input id="q" type="search" placeholder="Search an ingredient" aria-label="Search the menu" class="w-full border-0 bg-transparent font-sans text-[12.5px] text-bone outline-none placeholder:text-faint">
+        </label>
       </div>
-      <div>
-        <p class="label">Wine pairing</p>
-        <b>₦65,000</b>
-        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">per person, optional</p>
-      </div>
-      <div>
-        <p class="label">Service</p>
-        <b>10%</b>
-        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">added, not expected twice</p>
-      </div>
-      <div>
-        <p class="label">VAT</p>
-        <b>7.5%</b>
-        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">included in the total</p>
-      </div>
-    </div>
 
-    <div class="row-actions">
-      <a class="btn btn-fill" data-magnetic="6" href="reserve.html">Reserve a table</a>
-      <a class="btn" data-magnetic="6" href="visit.html#private">Private dining</a>
+      <p class="mt-3 font-sans text-[9.5px] uppercase text-brass" style="letter-spacing:.22em" id="count" aria-live="polite">&nbsp;</p>
     </div>
   </div>
-</section>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h4>SEIZE</h4>
-        <p>8 Rumfa Close, Ikoyi<br>Lagos, Nigeria</p>
-        <p style="margin-top:14px"><a href="tel:+2348000000001">+234 800 000 0001</a><br><a href="mailto:table@seize.ng">table@seize.ng</a></p>
+  <!-- ───────────── the twelve ───────────── -->
+  <section class="px-5 pb-20 pt-4 md:px-[clamp(20px,5vw,68px)] md:pb-28">
+    <div class="mx-auto max-w-[1240px]">
+
+      <div class="courses" id="courses">
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian gluten-free" data-spot style="--i:0">
+          <span class="num">01</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Sourdough, cultured butter, ogbono</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Baked at four this morning. The butter is cultured for three days; the ogbono is toasted and ground over the top.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Champagne, Blanc de Blancs</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="fish gluten-free" data-spot style="--i:1">
+          <span class="num">02</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Oyster, hibiscus, finger lime</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">From the lagoon, opened to order. A hibiscus mignonette that is sharper than you expect, and finger lime from the garden.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Muscadet, Loire</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="fish" data-spot style="--i:2">
+          <span class="num">03</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Snapper, brown butter, scotch bonnet</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Line-caught off Tarkwa Bay. Brown butter, capers, and just enough bonnet to make you reach for the wine.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Fish</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Chenin, Swartland</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="meat gluten-free" data-spot style="--i:3">
+          <span class="num">04</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Short rib, palm wine, pounded yam</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Six hours in palm wine and tomato, reduced until it coats. Pounded yam croquettes, fried to order.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Beef</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Syrah, Stellenbosch</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian gluten-free" data-spot style="--i:4">
+          <span class="num">05</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Egusi, bitter leaf, smoked butter</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Egusi ground coarse rather than fine, so it keeps texture. Bitter leaf blanched three times. Smoked butter instead of palm oil.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Rioja Blanco, Reserva</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="fish gluten-free" data-spot style="--i:5">
+          <span class="num">06</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Prawn, coconut, scotch bonnet oil</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Tiger prawns grilled over charcoal, a coconut sauce reduced to a glaze, and a bonnet oil we make weekly.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Grüner Veltliner, Wachau</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="meat" data-spot style="--i:6">
+          <span class="num">07</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Goat, efo, aged pepper</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Shoulder, cooked down and pressed, then roasted hard. Efo shredded through it at the last moment.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Goat</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Nebbiolo, Langhe</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian" data-spot style="--i:7">
+          <span class="num">08</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Plantain, aged cheese, uziza</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Plantain three ways — roasted, dried, and as a thin crisp. Aged cheese from a farm outside Abeokuta.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Sauternes, half bottle</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian gluten-free" data-spot style="--i:8">
+          <span class="num">09</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Garden, cured egg, stem dressing</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Whatever came up that morning, cured yolk, and a dressing made from the stems we would otherwise throw away.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Assyrtiko, Santorini</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegan gluten-free" data-spot style="--i:9">
+          <span class="num">10</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Mango, lime leaf, coconut sorbet</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">The first course of the end. Mango from the north, lime leaf steeped into the syrup, sorbet churned at six.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegan</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Riesling, Kabinett</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian" data-spot style="--i:10">
+          <span class="num">11</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Chocolate, palm sugar, sea salt</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Seventy per cent, from a maker in Akure. Palm sugar caramel underneath, salt on top, nothing else.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Tawny Port, ten year</b>
+          </div>
+        </article>
+
+        <article class="course rv md:grid-cols-[52px_minmax(0,1fr)_190px] md:items-baseline" data-tags="vegetarian gluten-free" data-spot style="--i:11">
+          <span class="num">12</span>
+          <div>
+            <h3 class="font-display text-[clamp(1.15rem,1.9vw,1.55rem)] leading-snug text-bone">Zobo, hibiscus, wild honey</h3>
+            <p class="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-muted">Served cold in a small glass, as a last thing. Wild honey from Jos, and a hibiscus infusion made the day before.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+          </div>
+          <div class="col-start-2 mt-1 md:col-start-3 md:row-start-1 md:mt-0 md:text-right">
+            <span class="block font-sans text-[8.5px] uppercase text-faint" style="letter-spacing:.2em">Pairing</span>
+            <b class="mt-1 block font-display text-[15px] font-normal text-brass">Nothing. On purpose.</b>
+          </div>
+        </article>
+
       </div>
-      <div>
-        <h4>Eat</h4>
-        <p><a href="menu.html">The menu</a><br><a href="reserve.html">Reserve a table</a><br><a href="visit.html#private">Private dining</a></p>
+
+      <!-- ───────────── what it costs ───────────── -->
+      <div class="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <div class="bg-ink p-6 md:p-7" data-spot>
+          <p class="font-sans text-[9px] uppercase text-faint" style="letter-spacing:.22em">The menu</p>
+          <b class="mt-3 block font-display text-[26px] font-normal text-bone">₦95,000</b>
+          <p class="mt-1 text-[11.5px] text-faint">per person, twelve courses</p>
+        </div>
+        <div class="bg-ink p-6 md:p-7" data-spot>
+          <p class="font-sans text-[9px] uppercase text-faint" style="letter-spacing:.22em">Wine pairing</p>
+          <b class="mt-3 block font-display text-[26px] font-normal text-bone">₦65,000</b>
+          <p class="mt-1 text-[11.5px] text-faint">per person, optional</p>
+        </div>
+        <div class="bg-ink p-6 md:p-7" data-spot>
+          <p class="font-sans text-[9px] uppercase text-faint" style="letter-spacing:.22em">Service</p>
+          <b class="mt-3 block font-display text-[26px] font-normal text-bone">10%</b>
+          <p class="mt-1 text-[11.5px] text-faint">added, not expected twice</p>
+        </div>
+        <div class="bg-ink p-6 md:p-7" data-spot>
+          <p class="font-sans text-[9px] uppercase text-faint" style="letter-spacing:.22em">VAT</p>
+          <b class="mt-3 block font-display text-[26px] font-normal text-bone">7.5%</b>
+          <p class="mt-1 text-[11.5px] text-faint">included in the total</p>
+        </div>
       </div>
-      <div>
-        <h4>Hours</h4>
-        <p>Tuesday &ndash; Saturday<br>18:30 &ndash; 23:30<br>Closed Sunday &amp; Monday</p>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a class="btn btn-fill" data-magnetic="7" href="reserve.html">Reserve a table</a>
+        <a class="btn" data-magnetic="7" href="visit.html#private">Private dining</a>
       </div>
     </div>
-    <div class="foot-base">
-      <span>&copy; 2026 SEIZE. A demonstration build.</span>
+  </section>
+</main>
+
+<!-- ───────────── footer ───────────── -->
+<footer class="border-t border-line px-5 py-16 md:px-[clamp(20px,5vw,68px)]">
+  <div class="mx-auto max-w-[1240px]">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <p class="font-display text-[22px] tracking-[0.3em] text-bone">SEIZE</p>
+        <p class="mt-5 max-w-[30ch] text-[14px] leading-relaxed text-muted">8 Rumfa Close, Ikoyi<br>Lagos, Nigeria</p>
+        <p class="mt-4 text-[14px] leading-relaxed">
+          <a class="text-bone no-underline hover:text-brass" href="tel:+2348000000001">+234 800 000 0001</a><br>
+          <a class="text-bone no-underline hover:text-brass" href="mailto:table@seize.ng">table@seize.ng</a>
+        </p>
+      </div>
+      <div>
+        <p class="font-sans text-[9.5px] uppercase text-faint" style="letter-spacing:.22em">Eat</p>
+        <ul class="mt-5 space-y-2 text-[14px] text-muted">
+          <li><a class="no-underline transition-colors hover:text-bone" href="menu.html">The menu</a></li>
+          <li><a class="no-underline transition-colors hover:text-bone" href="reserve.html">Reserve a table</a></li>
+          <li><a class="no-underline transition-colors hover:text-bone" href="visit.html#private">Private dining</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-sans text-[9.5px] uppercase text-faint" style="letter-spacing:.22em">Hours</p>
+        <p class="mt-5 text-[14px] leading-relaxed text-muted">Tuesday – Saturday<br>18:30 – 23:30<br>Closed Sunday &amp; Monday</p>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 font-sans text-[9.5px] uppercase text-faint" style="letter-spacing:.18em">
+      <span>© 2026 SEIZE. A demonstration build.</span>
       <span>Lagos, Nigeria</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
-<script src="assets/magnetic.js" defer></script>
+<script src="assets/app.js?v=8" defer></script>
+<script src="assets/motion.js?v=1" defer></script>
 </body>
 </html>

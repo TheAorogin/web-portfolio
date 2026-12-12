@@ -1,0 +1,451 @@
+/* SEIZE — Tailwind v4 entry point.
+   Build: npm run build:css  →  restaurant/assets/style.css
+
+   No component library here, on purpose: daisyUI ships every component
+   whether a page uses it or not, which is how a 22 KB stylesheet became
+   160 KB last time. Tailwind alone emits only the utilities this site
+   actually writes.                                                            */
+
+@import "tailwindcss";
+
+@source "../restaurant/**/*.html";
+@source "../restaurant/**/*.js";
+
+/* Registered so the light slit between the doors can be *animated*
+   (a bare custom property would jump, not tween). */
+@property --slit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@theme {
+  /* Palette — unchanged from the hand-written build. */
+  --color-ink: #0e0d0c;
+  --color-ink-2: #171513;
+  --color-ink-3: #211e1a;
+  --color-bone: #f2ece2;
+  --color-brass: #c8a25a;
+  --color-brass-deep: #b8913f;
+  --color-line: rgba(242, 236, 226, 0.14);
+  --color-line-soft: rgba(242, 236, 226, 0.07);
+  --color-muted: rgba(242, 236, 226, 0.62);
+  --color-faint: rgba(242, 236, 226, 0.38);
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --text-display: clamp(3rem, 8.2vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.02em;
+}
+
+@layer base {
+  /* app.js writes a handful of inline styles against the old hand-written
+     variable names (`var(--line-soft)` on the summary divider). Aliasing
+     them here means the JS never has to be touched. */
+  :root {
+    --line: var(--color-line);
+    --line-soft: var(--color-line-soft);
+    --bone-faint: var(--color-faint);
+    --brass: var(--color-brass);
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-ink font-sans text-bone antialiased;
+    margin: 0;
+  }
+
+  ::selection { @apply bg-brass text-ink; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  /* The nav's underline sits on the baseline, not on the border box. */
+  a { text-underline-offset: 4px; }
+}
+
+@layer components {
+  /* ── type ─────────────────────────────────────────────────────── */
+
+  .eyebrow {
+    @apply font-sans text-[10px] font-medium uppercase text-brass;
+    letter-spacing: 0.3em;
+  }
+
+  .rule { @apply h-px w-full bg-line; }
+
+  /* app.js injects `<span class="label">` for the sitting headings and a
+     `<p class="label">Checking the room…</p>` while the fetch is open. */
+  .label {
+    @apply font-sans text-[9.5px] uppercase text-faint;
+    letter-spacing: 0.22em;
+  }
+
+  /* ── buttons ──────────────────────────────────────────────────────
+     On hover the button's face parts down the middle like a pair of
+     restaurant doors swinging away from you, and a warm slit of light
+     widens between them. Both leaves are semi-transparent and clipped by
+     the button's own overflow, so nothing escapes the border. The tints
+     are set per variant below — the door is always the colour of the
+     button it belongs to. */
+
+  .btn {
+    @apply relative isolate inline-flex items-center justify-center gap-3 overflow-hidden border px-7 py-4 font-sans text-[10.5px] font-medium uppercase;
+    letter-spacing: 0.2em;
+    border-color: rgba(242, 236, 226, 0.38);
+    color: var(--color-bone);
+
+    /* Door palette — overridden per variant. --light is tuned against the
+       *hover* background, since that is what it shines through. */
+    --door: rgba(242, 236, 226, 0.14);
+    --light: rgba(255, 250, 240, 0.55);
+    --slit: 0px;
+
+    /* The light behind the doors. Sits under them, so it only shows once
+       they have parted. */
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      transparent calc(50% - var(--slit)),
+      var(--light) 50%,
+      transparent calc(50% + var(--slit))
+    );
+
+    transition: background-color 0.35s var(--ease-out-quart),
+                color 0.35s var(--ease-out-quart),
+                border-color 0.35s var(--ease-out-quart),
+                --slit 0.7s var(--ease-out-quart);
+  }
+
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;              /* above the button's own background, below its label */
+    pointer-events: none;
+    transition: transform 0.7s var(--ease-out-quart),
+                border-color 0.4s var(--ease-out-quart);
+    backface-visibility: hidden;
+  }
+
+  /* Left leaf — hinged on the left edge, right leaf hinged on the right,
+     so they swing outward and away, the way a door opens when you look in.
+     Both are blank until hover: the button at rest must look untouched,
+     with no seam down its middle. */
+  .btn::before {
+    right: 50%;
+    transform-origin: left center;
+    border-right: 1px solid transparent;
+  }
+  .btn::after {
+    left: 50%;
+    transform-origin: right center;
+    border-left: 1px solid transparent;
+  }
+
+  .btn:hover { --slit: 16px; }
+
+  /* The tint deepens toward the free edge, which makes each half read as a
+     panel rather than a flat block — and once the leaf has swung away that
+     bright edge has rotated out of sight, so the settled state is a clean
+     button with light down its middle, not two stray hairlines. */
+  .btn:hover::before {
+    transform: perspective(340px) rotateY(68deg);
+    background-image: linear-gradient(to right, transparent, var(--door));
+  }
+  .btn:hover::after {
+    transform: perspective(340px) rotateY(-68deg);
+    background-image: linear-gradient(to left, transparent, var(--door));
+  }
+
+  .btn:hover {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    border-color: var(--color-bone);
+  }
+
+  .btn-fill {
+    background-color: var(--color-brass);
+    border-color: var(--color-brass);
+    color: #17130c;
+    --door: rgba(23, 19, 12, 0.2);
+    --light: rgba(255, 252, 245, 0.85);
+  }
+  .btn-fill:hover {
+    background-color: var(--color-bone);
+    border-color: var(--color-bone);
+    color: var(--color-ink);
+  }
+
+  .btn-sm { @apply px-5 py-3 text-[9.5px]; }
+
+  /* Nav CTA: a brass hairline that fills on hover. */
+  .btn-brass {
+    background-color: transparent;
+    border-color: var(--color-brass);
+    color: var(--color-brass);
+    padding: 11px calc(24px - 0.24em) 11px 24px;
+    letter-spacing: 0.24em;
+    --door: rgba(200, 162, 90, 0.22);
+    --light: rgba(255, 248, 232, 0.8);
+  }
+  .btn-brass:hover {
+    background-color: var(--color-brass);
+    border-color: var(--color-brass);
+    color: #17130c;
+  }
+
+  /* ── nav ──────────────────────────────────────────────────────── */
+
+  .nav-links.open { display: flex; }
+
+  /* ── menu ─────────────────────────────────────────────────────── */
+
+  .chip {
+    @apply cursor-pointer border px-4 py-2 font-sans text-[9.5px] font-medium uppercase text-muted;
+    letter-spacing: 0.2em;
+    border-color: var(--color-line);
+    transition: color 0.3s var(--ease-out-quart),
+                border-color 0.3s var(--ease-out-quart),
+                background-color 0.3s var(--ease-out-quart);
+  }
+  .chip:hover { @apply text-bone; border-color: rgba(242, 236, 226, 0.34); }
+  .chip.on {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: #17130c;
+  }
+
+  /* A course row. Hover pulls the brass rule across and nudges the
+     number, so scanning the menu has a rhythm. */
+  .course {
+    @apply relative grid items-start gap-x-6 gap-y-3 border-b py-7;
+    grid-template-columns: 44px minmax(0, 1fr);
+    border-color: var(--color-line-soft);
+    transition: border-color 0.4s var(--ease-out-quart);
+  }
+  .course:hover { border-color: rgba(200, 162, 90, 0.4); }
+
+  .course .num {
+    @apply font-sans text-[11px] tabular-nums text-faint;
+    letter-spacing: 0.16em;
+    transition: color 0.4s var(--ease-out-quart),
+                transform 0.4s var(--ease-out-quart);
+  }
+  .course:hover .num {
+    color: var(--color-brass);
+    transform: translateY(-2px);
+  }
+
+  .tag {
+    @apply inline-block font-sans text-[8.5px] uppercase text-faint;
+    letter-spacing: 0.18em;
+  }
+
+  /* ── reserve ──────────────────────────────────────────────────── */
+
+  .panel { display: none; }
+  .panel.on { display: block; }
+
+  .step { @apply flex items-center gap-2 font-sans text-[9.5px] uppercase text-faint; letter-spacing: 0.18em; }
+  .step.on { color: var(--color-brass); }
+  .step.done { color: var(--color-muted); }
+
+  .slot {
+    @apply border px-4 py-3 font-sans text-[10px] uppercase text-bone;
+    letter-spacing: 0.16em;
+    min-width: 106px;
+    text-align: center;
+    border-color: var(--color-line);
+    transition: background-color 0.3s var(--ease-out-quart),
+                border-color 0.3s var(--ease-out-quart),
+                color 0.3s var(--ease-out-quart);
+  }
+  .slot:hover { border-color: var(--color-brass); color: var(--color-brass); }
+  .slot.on { background: var(--color-brass); border-color: var(--color-brass); color: #17130c; }
+  .slot:disabled { @apply cursor-not-allowed opacity-25; }
+  .slot:disabled:hover { border-color: var(--color-line); color: var(--color-bone); }
+
+  /* ── form controls ────────────────────────────────────────────── */
+
+  .field { @apply flex flex-col gap-2; }
+  .field label {
+    @apply font-sans text-[9.5px] uppercase text-faint;
+    letter-spacing: 0.2em;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    @apply w-full border-0 border-b bg-transparent py-3 font-sans text-[15px] text-bone;
+    border-color: var(--color-line);
+    transition: border-color 0.3s var(--ease-out-quart);
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--color-brass);
+  }
+  .field .err { @apply hidden font-sans text-[11px] text-[#e0785f]; }
+
+  /* app.js toggles `.bad` on the field wrapper, not `.invalid`. Both are
+     honoured so either spelling works. */
+  .field.bad .err,
+  .field.invalid .err { display: block; }
+  .field.bad input,
+  .field.bad select,
+  .field.bad textarea,
+  .field.invalid input,
+  .field.invalid select,
+  .field.invalid textarea { border-color: #e0785f; }
+
+  /* ── fragments app.js builds at runtime ───────────────────────────
+     The pages are utility markup, but app.js assembles strings — the
+     summary rows, the slot buttons, the alerts. Those cannot carry
+     utilities, so they keep semantic classes and are styled here. */
+
+  .hide { display: none !important; }
+
+  .alert {
+    display: none;
+    margin-bottom: 20px;
+    border-left: 2px solid #e0785f;
+    padding: 10px 0 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #e0785f;
+  }
+  .alert.on { display: block; }
+
+  .summary {
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-2);
+    padding: 26px;
+  }
+  .summary .body { display: flex; flex-direction: column; gap: 9px; }
+  .summary .line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .summary .line b {
+    font-weight: 500;
+    text-align: right;
+    color: var(--color-bone);
+  }
+  .summary .line.total {
+    margin-top: 12px;
+    border-top: 1px solid var(--color-line);
+    padding-top: 14px;
+  }
+  .summary .line.total span {
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-faint);
+  }
+  .summary .line.total b {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--color-brass);
+  }
+  .summary .note {
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--color-faint);
+  }
+  .empty-note { font-size: 12.5px; line-height: 1.6; color: var(--color-faint); }
+
+  /* Slot picker: app.js prints one block per sitting. */
+  .sitting-block { margin-bottom: 26px; }
+  .sitting-block > .label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--color-brass);
+  }
+  .slots { display: flex; flex-wrap: wrap; gap: 10px; }
+  .slot small {
+    display: block;
+    margin-top: 4px;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    opacity: 0.55;
+  }
+}
+
+@layer utilities {
+  /* Magnetic pull: motion.js writes these on each frame. No transition —
+     the loop already damps the movement. */
+  [data-magnetic] {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    will-change: transform;
+  }
+
+  /* Pointer spotlight. A soft brass pool that follows the cursor inside
+     the card, instead of a box-shadow glow. */
+  [data-spot] { position: relative; isolation: isolate; }
+  [data-spot]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(200, 162, 90, 0.13),
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-quart);
+  }
+  [data-spot]:hover::before { opacity: 1; }
+
+  /* Staggered reveal. Hidden only under html.js, and motion.js has a
+     timeout fallback, so a failed observer can never blank a section. */
+  .js .rv {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s var(--ease-out-quart),
+                transform 0.75s var(--ease-out-quart);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  .marquee-track { animation: seize-marquee 34s linear infinite; }
+}
+
+@keyframes seize-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .marquee-track { animation: none; }
+  [data-magnetic] { transform: none !important; }
+  .js .rv { opacity: 1 !important; transform: none !important; }
+
+  /* The doors do not swing; the button still fills on hover, which is the
+     part that carries meaning. */
+  .btn { --slit: 0px !important; }
+  .btn::before, .btn::after { transform: none !important; }
+}
