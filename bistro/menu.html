@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — ODA</title>
+<meta name="description" content="This week's menu at ODA, Ikoyi. Lunch and dinner, with vegetarian, vegan and gluten-free dishes marked.">
+<meta name="theme-color" content="#f7f2e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="index.html">ODA<small>Bistro · Ikoyi</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="reservations.html">Reservations</a>
+      <a href="visit.html">Visit</a>
+      <a class="btn btn-fill" href="reservations.html">Book a table</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="sec-tight" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:18px">Written this morning · 12 December</p>
+      <h1 class="display" style="font-size:clamp(38px,6vw,78px)">The menu.</h1>
+      <p class="lede" style="margin-top:24px">Four starters, five mains, three desserts. If something has run out, it's crossed off rather than substituted — we would rather you ordered something else.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu sittings">
+        <button class="on" role="tab" aria-selected="true" aria-controls="lunch" id="tabLunch">Lunch</button>
+        <button role="tab" aria-selected="false" aria-controls="dinner" id="tabDinner">Dinner</button>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="Filter by dietary requirement">
+        <button class="chip on" data-filter="all">Everything</button>
+        <button class="chip" data-filter="vegetarian">Vegetarian</button>
+        <button class="chip" data-filter="vegan">Vegan</button>
+        <button class="chip" data-filter="gluten-free">Gluten-free</button>
+      </div>
+
+      <p id="noResults" style="display:none;padding:26px 0;font-size:14px;color:var(--muted)">Nothing on this menu matches that filter. Try another, or ask us — the kitchen can usually work around it.</p>
+
+      <div id="lunch" role="tabpanel" aria-labelledby="tabLunch">        <h2 style="font-size:26px;margin-bottom:6px">To start</h2>
+        <div class="menu-list">
+          <div class="dish-row" data-tags="vegetarian,gluten-free">
+            <span class="dish-name">Garden, cured egg<span class="tags">V · GF</span></span>
+            <span class="dish-price">₦12,000</span>
+            <span class="dish-desc">Whatever came up that morning, cured yolk, stem dressing.</span>
+          </div>
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Snapper crudo<span class="tags">GF</span></span>
+            <span class="dish-price">₦14,500</span>
+            <span class="dish-desc">Line-caught, lime, shaved onion, a little scotch bonnet oil.</span>
+          </div>
+          <div class="dish-row" data-tags="vegetarian">
+            <span class="dish-name">Pepper soup, no meat<span class="tags">V</span></span>
+            <span class="dish-price">₦9,500</span>
+            <span class="dish-desc">The broth, properly made, with yam and scent leaf.</span>
+          </div>
+          <div class="dish-row" data-tags="vegan,gluten-free">
+            <span class="dish-name">Charred plantain<span class="tags">VG · GF</span></span>
+            <span class="dish-price">₦8,000</span>
+            <span class="dish-desc">Over coals, with a tamarind and groundnut dressing.</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:26px;margin:40px 0 6px">To follow</h2>
+        <div class="menu-list">
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Snapper, brown butter<span class="tags">GF</span></span>
+            <span class="dish-price">₦18,500</span>
+            <span class="dish-desc">Whole fish, butter, capers, lemon. The dish we are known for.</span>
+          </div>
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Short rib, palm wine<span class="tags">GF</span></span>
+            <span class="dish-price">₦24,000</span>
+            <span class="dish-desc">Six hours in palm wine and tomato, pounded yam croquettes.</span>
+          </div>
+          <div class="dish-row" data-tags="vegetarian">
+            <span class="dish-name">Rice, smoked butter<span class="tags">V</span></span>
+            <span class="dish-price">₦13,000</span>
+            <span class="dish-desc">Slow-cooked with smoked butter and thyme, crisp bottom.</span>
+          </div>
+          <div class="dish-row" data-tags="vegan,gluten-free">
+            <span class="dish-name">Okra, egusi crumb<span class="tags">VG · GF</span></span>
+            <span class="dish-price">₦12,500</span>
+            <span class="dish-desc">Charred okra, melon seed crumb, tomato water.</span>
+          </div>
+          <div class="dish-row" data-tags="">
+            <span class="dish-name">Chicken, forty cloves</span>
+            <span class="dish-price">₦16,000</span>
+            <span class="dish-desc">Confit leg, whole garlic, sourdough for the sauce.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="dinner" role="tabpanel" aria-labelledby="tabDinner" hidden>
+        <h2 style="font-size:26px;margin-bottom:6px">To start</h2>
+        <div class="menu-list">
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Oysters, three ways<span class="tags">GF</span></span>
+            <span class="dish-price">₦16,000</span>
+            <span class="dish-desc">Raw with lime, grilled with palm butter, fried with pepper.</span>
+          </div>
+          <div class="dish-row" data-tags="vegetarian,gluten-free">
+            <span class="dish-name">Garden, cured egg<span class="tags">V · GF</span></span>
+            <span class="dish-price">₦12,000</span>
+            <span class="dish-desc">As at lunch, with a little more of everything.</span>
+          </div>
+          <div class="dish-row" data-tags="vegan">
+            <span class="dish-name">Beetroot, burnt honey<span class="tags">VG</span></span>
+            <span class="dish-price">₦10,500</span>
+            <span class="dish-desc">Roasted in salt, honey vinegar, toasted seeds. Vegan without the honey.</span>
+          </div>
+          <div class="dish-row" data-tags="">
+            <span class="dish-name">Beef tartare</span>
+            <span class="dish-price">₦17,000</span>
+            <span class="dish-desc">Hand-cut, capers, cured yolk, sourdough toast.</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:26px;margin:40px 0 6px">To follow</h2>
+        <div class="menu-list">
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Snapper, brown butter<span class="tags">GF</span></span>
+            <span class="dish-price">₦18,500</span>
+            <span class="dish-desc">Whole fish, butter, capers, lemon.</span>
+          </div>
+          <div class="dish-row" data-tags="gluten-free">
+            <span class="dish-name">Short rib, palm wine<span class="tags">GF</span></span>
+            <span class="dish-price">₦24,000</span>
+            <span class="dish-desc">Six hours, pounded yam croquettes, reduction.</span>
+          </div>
+          <div class="dish-row" data-tags="">
+            <span class="dish-name">Duck, hibiscus</span>
+            <span class="dish-price">₦27,000</span>
+            <span class="dish-desc">Breast and leg, zobo reduction, charred cabbage.</span>
+          </div>
+          <div class="dish-row" data-tags="vegetarian">
+            <span class="dish-name">Rice, smoked butter<span class="tags">V</span></span>
+            <span class="dish-price">₦13,000</span>
+            <span class="dish-desc">Slow-cooked, crisp bottom, thyme.</span>
+          </div>
+          <div class="dish-row" data-tags="vegan,gluten-free">
+            <span class="dish-name">Okra, egusi crumb<span class="tags">VG · GF</span></span>
+            <span class="dish-price">₦12,500</span>
+            <span class="dish-desc">Charred okra, melon seed crumb, tomato water.</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:26px;margin:40px 0 6px">To finish</h2>
+        <div class="menu-list">
+          <div class="dish-row" data-tags="vegetarian">
+            <span class="dish-name">Coconut ice cream, burnt caramel<span class="tags">V</span></span>
+            <span class="dish-price">₦7,500</span>
+            <span class="dish-desc">Made in house, salted at the last second.</span>
+          </div>
+          <div class="dish-row" data-tags="vegetarian">
+            <span class="dish-name">Chocolate, palm sugar<span class="tags">V</span></span>
+            <span class="dish-price">₦8,500</span>
+            <span class="dish-desc">Dark, dense, with a palm sugar caramel and cream.</span>
+          </div>
+          <div class="dish-row" data-tags="vegan,gluten-free">
+            <span class="dish-name">Pineapple, chilli, lime<span class="tags">VG · GF</span></span>
+            <span class="dish-price">₦7,000</span>
+            <span class="dish-desc">Grilled, with chilli syrup and lime zest.</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note">V vegetarian · VG vegan · GF gluten-free. Tell us about allergies when you book — the kitchen is small and we would rather plan ahead. A discretionary 10% service charge applies to parties of six or more.</p>
+
+      <p style="margin-top:30px"><a class="btn btn-fill" href="reservations.html">Book a table</a></p>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2 class="display">Hungry <em>yet?</em></h2>
+      <p>Two sittings a night, twenty-eight seats. Fridays go about two weeks out.</p>
+      <a class="btn" href="reservations.html">Reserve</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html">ODA<small>Bistro · Ikoyi</small></a>
+        <p style="font-size:14px;color:var(--muted);margin-top:16px;max-width:30ch">12 Glover Road, Ikoyi, Lagos. First floor, the green door.</p>
+      </div>
+      <div>
+        <h4>Eat</h4>
+        <ul>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+          <li><a href="visit.html">Visit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li><a href="tel:+2348000000001">+234 800 000 0001</a></li>
+          <li><a href="mailto:hello@oda.ng">hello@oda.ng</a></li>
+          <li>Tue–Sat from 12:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ODA</span>
+      <span>Photography via Unsplash · demo build</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

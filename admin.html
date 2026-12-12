@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox — portfolio admin</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{--paper:#f4f2ed;--ink:#16150f;--dim:#6c6a60;--line:#dedad1;--accent:#3f4a12;--danger:#9c2b2b;
+        --sans:"Inter","Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--pad:clamp(20px,5vw,56px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+  .label{font:500 10px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  header{padding:clamp(36px,6vw,72px) 0 24px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:-.04em;margin-top:14px}
+  .gate{max-width:420px;margin:clamp(40px,8vw,96px) auto}
+  label{display:block;font:500 9px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  input{width:100%;background:#fff;border:1px solid var(--line);padding:13px 14px;font:400 15px var(--sans);margin-bottom:14px}
+  input:focus{outline:none;border-color:var(--ink)}
+  .btn{border:1px solid var(--ink);background:none;color:var(--ink);padding:13px 20px;font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:26px 0 0}
+  .tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:16px 22px 14px;cursor:pointer;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .tabs button:first-child{padding-left:0}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+  .tabs span{color:var(--line)}
+  .card{border-bottom:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:20px}
+  .card h3{font-size:17px;font-weight:500;margin-bottom:4px}
+  .card .who{font-size:13px;color:var(--dim)}
+  .card .msg{font-size:14px;margin-top:10px;max-width:60ch;color:#3f3d36}
+  .card .side{text-align:right}
+  .card .when{font:500 9px/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .card.handled{opacity:.45}
+  .card.handled h3{text-decoration:line-through}
+  .mini{border:1px solid var(--line);background:none;padding:8px 10px;font:500 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:10px;color:var(--ink)}
+  .mini:hover{border-color:var(--accent);color:var(--accent)}
+  .empty{padding:56px 0;color:var(--dim);font-size:14px;text-align:center}
+  .err{font:500 10px/1.6 var(--mono);letter-spacing:.1em;color:var(--danger);margin-top:8px;display:none}
+  .err.on{display:block}
+  footer{padding:40px 0;font:500 9px/1.8 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="label" href="index.html">← Portfolio</a>
+    <h1>Inbox</h1>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="gate" id="gate">
+    <p class="label" style="margin-bottom:16px">Admin token required</p>
+    <form id="gateForm">
+      <label for="token">Token</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <p class="err" id="gateErr">That token was rejected.</p>
+      <button class="btn" type="submit">Unlock</button>
+    </form>
+    <p style="font-size:12px;color:var(--dim);margin-top:16px;line-height:1.7">Set <code>ADMIN_TOKEN</code> in the server environment. The token is kept in this tab only.</p>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="tabs" role="tablist">
+      <button class="on" data-kind="reservations" role="tab" aria-selected="true">Reservations</button>
+      <button data-kind="enquiries" role="tab" aria-selected="false">Hotel enquiries</button>
+      <button data-kind="trials" role="tab" aria-selected="false">Gym trials</button>
+    </div>
+    <div id="list" style="padding-bottom:64px"></div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
+    <span>Portfolio admin</span>
+    <span>Data lives on the server</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'portfolio_admin_token';
+  var gate = document.getElementById('gate');
+  var gateForm = document.getElementById('gateForm');
+  var gateErr = document.getElementById('gateErr');
+  var panel = document.getElementById('panel');
+  var list = document.getElementById('list');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var kind = 'reservations';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function token() { return sessionStorage.getItem(KEY) || ''; }
+
+  function detail(r) {
+    if (kind === 'reservations') return esc(r.date) + ' · ' + esc(r.sitting) + ' ' + esc(r.time) + ' · party of ' + esc(r.party);
+    if (kind === 'enquiries') return esc(r.room) + ' · ' + esc(r.arrive) + ' → ' + esc(r.depart) + ' · ' + esc(r.nights) + ' nights · ₦' + Number(r.total || 0).toLocaleString('en-NG');
+    return esc(r.program) + ' · ' + esc(r.when || 'any time');
+  }
+
+  function render(items) {
+    if (!items.length) {
+      list.innerHTML = '<p class="empty">Nothing here yet. Submit the form on the site to see it appear.</p>';
+      return;
+    }
+    list.innerHTML = items.map(function (r) {
+      var when = new Date(r.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      return '<article class="card' + (r.status === 'handled' ? ' handled' : '') + '">' +
+        '<div>' +
+          '<h3>' + esc(r.name) + '</h3>' +
+          '<p class="who">' + esc(r.email) + ' · ' + esc(r.phone) + '</p>' +
+          '<p class="who" style="margin-top:6px">' + detail(r) + '</p>' +
+          (r.notes || r.message ? '<p class="msg">' + esc(r.notes || r.message) + '</p>' : '') +
+        '</div>' +
+        '<div class="side">' +
+          '<p class="when">' + esc(when) + '</p>' +
+          '<p class="when">' + esc(String(r.id).slice(0, 8).toUpperCase()) + '</p>' +
+          '<button class="mini" data-id="' + esc(r.id) + '" data-status="' + (r.status === 'handled' ? 'new' : 'handled') + '">' +
+            (r.status === 'handled' ? 'Reopen' : 'Mark handled') +
+          '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function load() {
+    return fetch('/api/' + kind, { headers: { 'x-admin-token': token() } })
+      .then(function (res) {
+        if (res.status === 401) throw new Error('unauthorised');
+        return res.json();
+      })
+      .then(function (b) {
+        gate.style.display = 'none';
+        panel.style.display = 'block';
+        render(b.items || []);
+      });
+  }
+
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('token').value.trim();
+    if (!v) return;
+    sessionStorage.setItem(KEY, v);
+    load().catch(function () {
+      sessionStorage.removeItem(KEY);
+      gateErr.classList.add('on');
+    });
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        x.classList.toggle('on', x === t);
+        x.setAttribute('aria-selected', x === t ? 'true' : 'false');
+      });
+      kind = t.dataset.kind;
+      list.innerHTML = '<p class="empty">Loading…</p>';
+      load().catch(function () { list.innerHTML = '<p class="empty">Session expired. Reload and enter the token.</p>'; });
+    });
+  });
+
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.mini');
+    if (!b) return;
+    fetch('/api/' + kind + '/' + b.dataset.id, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': token() },
+      body: JSON.stringify({ status: b.dataset.status })
+    }).then(load).catch(function () {});
+  });
+
+  if (token()) load().catch(function () { sessionStorage.removeItem(KEY); });
+})();
+</script>
+</body>
+</html>

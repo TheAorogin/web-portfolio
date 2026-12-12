@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Arbour — fourteen rooms, Victoria Island</title>
+<meta name="description" content="A fourteen-room house on Victoria Island, Lagos. Garden rooms, courtyard lofts and one suite. Breakfast included, no lobby music.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="rooms.html">Rooms</a>
+      <a href="book.html">Check dates</a>
+      <a href="index.html#house">The house</a>
+      <a class="btn btn-fill" href="book.html">Book</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <header class="hero">
+    <img src="https://images.unsplash.com/photo-1573052905904-34ad8c27f0cc?w=1800&q=75"
+         alt="A hotel lobby with patterned carpet and an arched doorway" fetchpriority="high">
+    <div class="hero-in">
+      <div>
+        <p class="label" style="margin-bottom:22px">Fourteen rooms · Est. 2018</p>
+        <h1 class="display">A house,<br>not a hotel.</h1>
+      </div>
+      <p class="hero-aside">No lobby music, no minibar markup, no conference floor. Breakfast is included because it is easier that way.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <form class="avail" id="availForm" action="book.html" method="get">
+      <div class="avail-grid">
+        <div class="field">
+          <label for="arrive">Arrive</label>
+          <input id="arrive" name="arrive" type="date" required>
+        </div>
+        <div class="field">
+          <label for="depart">Depart</label>
+          <input id="depart" name="depart" type="date" required>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests" name="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rooms">Rooms</label>
+          <select id="rooms" name="rooms">
+            <option selected>1</option><option>2</option><option>3</option>
+          </select>
+        </div>
+        <button class="btn btn-fill" type="submit">Check dates</button>
+      </div>
+    </form>
+  </div>
+
+  <section id="house">
+    <div class="wrap">
+      <div class="intro-split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1790419683322-b08a7050c424?w=1000&q=75"
+               alt="A bedroom with a stone wall, round mirror and white linens" loading="lazy">
+        </figure>
+        <div>
+          <p class="label" style="margin-bottom:20px">01 / The house</p>
+          <h2>Fourteen rooms<br>around a courtyard.</h2>
+          <p class="lede" style="margin-top:22px">The building was a private house until 2018. We kept the plan — rooms off a central courtyard, one kitchen, a long table — and replaced the plumbing.</p>
+          <p class="lede" style="margin-top:16px">There is no reception desk after seven in the evening. You get a key and a number to call, which is how most guests prefer it.</p>
+          <div class="meta" style="display:flex;gap:34px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)">
+            <div><span class="label" style="display:block;margin-bottom:8px">Rooms</span><b style="font-family:var(--serif);font-size:22px;font-weight:400">14</b></div>
+            <div><span class="label" style="display:block;margin-bottom:8px">Breakfast</span><b style="font-family:var(--serif);font-size:22px;font-weight:400">Included</b></div>
+            <div><span class="label" style="display:block;margin-bottom:8px">Check-in</span><b style="font-family:var(--serif);font-size:22px;font-weight:400">From 14:00</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Rooms</h2>
+        <p class="label">02 / Four kinds</p>
+      </div>
+
+      <div class="rooms">
+        <article class="room">
+          <figure><img src="https://images.unsplash.com/photo-1776763255122-3d35e32aee64?w=1000&q=75" alt="A neatly made bed with white pillows and lamps" loading="lazy"></figure>
+          <div>
+            <h3>Garden Room</h3>
+            <p class="lede" style="font-size:15px">Ground floor, opening onto the courtyard. The smallest and the quietest.</p>
+            <div class="meta">
+              <div><span>Sleeps</span><b>2</b></div>
+              <div><span>Size</span><b>28 m²</b></div>
+              <div><span>Bed</span><b>Queen</b></div>
+            </div>
+            <p class="from">₦145,000<i>per night</i></p>
+          </div>
+        </article>
+
+        <article class="room flip">
+          <figure><img src="https://images.unsplash.com/photo-1776763018821-8feeaeeee0a5?w=1000&q=75" alt="A well-lit hotel room with seating and a desk" loading="lazy"></figure>
+          <div>
+            <h3>Terrace Suite</h3>
+            <p class="lede" style="font-size:15px">First floor with a private terrace over the courtyard. Where most people end up staying an extra night.</p>
+            <div class="meta">
+              <div><span>Sleeps</span><b>2</b></div>
+              <div><span>Size</span><b>42 m²</b></div>
+              <div><span>Bed</span><b>King</b></div>
+            </div>
+            <p class="from">₦220,000<i>per night</i></p>
+          </div>
+        </article>
+
+        <article class="room">
+          <figure><img src="https://images.unsplash.com/photo-1761757821641-3b347c034042?w=1000&q=75" alt="A stylish bedroom with a metal bed and artwork" loading="lazy"></figure>
+          <div>
+            <h3>Courtyard Loft</h3>
+            <p class="lede" style="font-size:15px">Two levels, a desk you can actually work at, and a sofa that converts for a third guest.</p>
+            <div class="meta">
+              <div><span>Sleeps</span><b>3</b></div>
+              <div><span>Size</span><b>55 m²</b></div>
+              <div><span>Bed</span><b>King + sofa</b></div>
+            </div>
+            <p class="from">₦265,000<i>per night</i></p>
+          </div>
+        </article>
+      </div>
+
+      <p style="margin-top:36px"><a class="btn" href="rooms.html">All rooms and rates</a></p>
+    </div>
+  </section>
+
+  <div class="quote-band">
+    <div class="wrap">
+      <blockquote>“The only hotel in Lagos where nobody has ever asked me how my flight was.”</blockquote>
+      <cite>Guest, March 2026</cite>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="intro-split">
+        <div>
+          <p class="label" style="margin-bottom:20px">03 / Practical</p>
+          <h2>What's included.</h2>
+          <dl class="info-list" style="margin-top:26px">
+            <div><dt>Breakfast</dt><dd>Included, 06:30 – 10:30</dd></div>
+            <div><dt>Wi-Fi</dt><dd>Included, fibre</dd></div>
+            <div><dt>Airport</dt><dd>Car on request, ₦25,000</dd></div>
+            <div><dt>Check-in</dt><dd>From 14:00</dd></div>
+            <div><dt>Check-out</dt><dd>By 11:00</dd></div>
+            <div><dt>Parking</dt><dd>Two spaces, first come</dd></div>
+          </dl>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1660557989695-14fac79c086d?w=1000&q=75"
+               alt="A marble reception desk with gold trim" loading="lazy"
+               style="aspect-ratio:4/5">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
+        <p style="font-size:13px;color:var(--stone);margin-top:18px;max-width:32ch">8 Bishop Oluwole Street, Victoria Island, Lagos. The grey gate, not the blue one.</p>
+      </div>
+      <div>
+        <h4>Stay</h4>
+        <ul>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="book.html">Check dates</a></li>
+          <li><a href="index.html#house">The house</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2348000000002">+234 800 000 0002</a></li>
+          <li><a href="mailto:stay@thearbour.ng">stay@thearbour.ng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Reception 07:00 – 19:00</li>
+          <li>Breakfast 06:30 – 10:30</li>
+          <li>Keys after 19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 The Arbour</span>
+      <span>Photography via Unsplash · demo build</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

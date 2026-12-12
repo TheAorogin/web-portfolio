@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check dates — The Arbour</title>
+<meta name="description" content="Check room availability and rates at The Arbour, Victoria Island. Enter your dates and guests to see which rooms fit.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="rooms.html">Rooms</a>
+      <a href="book.html" aria-current="page">Check dates</a>
+      <a href="index.html#house">The house</a>
+      <a class="btn btn-fill" href="book.html">Book</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section style="padding-bottom:0">
+    <div class="wrap">
+      <p class="label" style="margin-bottom:22px">Availability</p>
+      <h1 class="display" style="font-size:clamp(38px,5.6vw,74px)">Pick your<br>dates.</h1>
+      <p class="lede" style="margin-top:26px">We hold fourteen rooms, so nothing here is ever really full — but weekends go early. Rates include breakfast and taxes.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:clamp(32px,4vw,52px)">
+    <div class="wrap">
+
+      <form id="searchForm" novalidate style="border:1px solid var(--line);background:var(--linen);padding:clamp(20px,3vw,32px)">
+        <div class="avail-grid" style="grid-template-columns:repeat(4,1fr) auto">
+          <div class="field">
+            <label for="arrive">Arrive</label>
+            <input id="arrive" name="arrive" type="date" required>
+            <p class="err">Pick an arrival date.</p>
+          </div>
+          <div class="field">
+            <label for="depart">Depart</label>
+            <input id="depart" name="depart" type="date" required>
+            <p class="err">Departure must be after arrival.</p>
+          </div>
+          <div class="field">
+            <label for="guests">Guests</label>
+            <select id="guests" name="guests">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rooms">Rooms</label>
+            <select id="rooms" name="rooms">
+              <option selected>1</option><option>2</option><option>3</option>
+            </select>
+          </div>
+          <button class="btn btn-fill" type="submit">Check</button>
+        </div>
+      </form>
+
+      <div class="results" id="results" aria-live="polite"></div>
+
+      <div id="enquiryBlock" style="display:none;margin-top:56px;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,52px)">
+        <div class="sec-head" style="margin-bottom:30px">
+          <h2 style="font-size:clamp(26px,3vw,38px)">Hold this room</h2>
+          <p class="label" id="selectionLabel">—</p>
+        </div>
+
+        <div class="intro-split" style="grid-template-columns:1.05fr 0.95fr;align-items:start">
+          <form id="enquiryForm" novalidate>
+            <div class="two">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+                <p class="err">Please tell us your name.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+                <p class="err">A number we can reach you on.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+              <p class="err">That email doesn't look right.</p>
+            </div>
+
+            <div class="field">
+              <label for="notes">Anything we should know</label>
+              <textarea id="notes" name="notes" placeholder="Late arrival, cot needed, airport pickup..."></textarea>
+            </div>
+
+            <div style="position:absolute;left:-9999px" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button class="btn btn-fill" type="submit">Request the room</button>
+            <p style="font-size:12px;color:var(--stone);margin-top:16px">We reply within a few hours during the day. Nothing is charged now — you pay on arrival.</p>
+          </form>
+
+          <div>
+            <dl class="info-list">
+              <div><dt>Room</dt><dd id="sumRoom">—</dd></div>
+              <div><dt>Arrive</dt><dd id="sumArrive">—</dd></div>
+              <div><dt>Depart</dt><dd id="sumDepart">—</dd></div>
+              <div><dt>Nights</dt><dd id="sumNights">—</dd></div>
+              <div><dt>Guests</dt><dd id="sumGuests">—</dd></div>
+              <div><dt>Total</dt><dd id="sumTotal">—</dd></div>
+            </dl>
+
+            <div class="thanks" id="thanks" role="status" aria-live="polite" style="margin-top:24px">
+              <h3>Request received.</h3>
+              <p>Your reference is <b id="ref" style="color:var(--ink)">—</b>. We'll confirm by email, usually within a few hours. For anything urgent, call <a href="tel:+2348000000002" style="color:var(--bronze)">+234 800 000 0002</a>.</p>
+            </div>
+
+            <div class="thanks" id="failure" role="alert" aria-live="assertive" style="border-color:#9c2b2b;margin-top:24px">
+              <h3 style="color:#9c2b2b">That didn't go through.</h3>
+              <p></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
+        <p style="font-size:13px;color:var(--stone);margin-top:18px;max-width:32ch">8 Bishop Oluwole Street, Victoria Island, Lagos. The grey gate, not the blue one.</p>
+      </div>
+      <div>
+        <h4>Stay</h4>
+        <ul>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="book.html">Check dates</a></li>
+          <li><a href="index.html#house">The house</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+2348000000002">+234 800 000 0002</a></li>
+          <li><a href="mailto:stay@thearbour.ng">stay@thearbour.ng</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Reception 07:00 – 19:00</li>
+          <li>Breakfast 06:30 – 10:30</li>
+          <li>Keys after 19:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 The Arbour</span>
+      <span>Photography via Unsplash · demo build</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
