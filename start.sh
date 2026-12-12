@@ -1,7 +1,4 @@
-#!/usr/bin/env bash
-# Maison Ade / SEIZE / Forge Athletic — launch the shared backend.
-# Usage:  ./start.sh          (defaults: port 3000, token demo2026)
-#         PORT=8080 ADMIN_TOKEN=secret ./start.sh
+
 
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -1,24 +1,6 @@
 'use strict';
 
-/**
- * Web portfolio server — one process, three sites.
- *
- *   /            portfolio hub
- *   /gym/        Forge Athletic          (L1 + trial form)
- *   /restaurant/ SEIZE                   (L2, slot capacity)
- *   /hotel/      Maison Adé              (L2, inventory + seasons)
- *
- *   GET  /api/hotel/availability?arrive&depart&guests
- *   POST /api/hotel/bookings          public
- *   GET  /api/restaurant/slots?date
- *   POST /api/restaurant/reservations public
- *   POST /api/trials                  gym trial, public
- *   GET  /api/<kind>                  admin token
- *   PATCH /api/<kind>/:id             admin token
- *   GET  /api/health
- *
- * Zero dependencies.
- */
+
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -264,8 +246,7 @@ const SITTINGS = {
 
 const SEATS_PER_SLOT = 16;
 
-/* Seats already committed, per date and time. Lets the UI show a real
-   "2 left" rather than a decorative label. */
+
 const PREBOOKED = {
   '2026-12-19': { '19:00': 14, '19:30': 16, '20:00': 11 },
   '2026-12-20': { '12:30': 9, '13:00': 12, '19:30': 15, '20:00': 16 },
@@ -703,9 +684,7 @@ const server = http.createServer(function (req, res) {
     return slotsFor(date).then(function (data) { json(res, 200, data); }).catch(fail(res));
   }
 
-  /* /api/bookings and /api/hotel/bookings are the same endpoint — the
-     namespaced form is what the front ends use, the short form stays for
-     the admin panel and for curl. */
+
   const apiMatch = p.match(/^\/api\/(?:hotel\/|restaurant\/)?(trials|reservations|bookings|enquiries)$/);
   if (apiMatch) {
     const kind = apiMatch[1];

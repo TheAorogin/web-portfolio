@@ -86,12 +86,12 @@ One file, `server/server.js`, about 450 lines, using only `node:http`, `node:fs`
 
 Beyond field shapes, the validators encode business rules:
 
-- The restaurant is **closed on Mondays** — that date is rejected with a readable message, not a generic error.
-- A reservation's **time must belong to the chosen sitting**. Lunch only offers 12:00–14:00, dinner 18:30–21:00, and the form repopulates the time list when the sitting changes.
-- **Parties of seven or more are refused** by the form and told to call, because the counter seats sixteen.
-- A hotel **departure must be after arrival**; nights and total are computed server-side rather than trusted from the client.
-- Hotel rates are seasonal. The server applies the festive (`×1.35`) and Valentine (`×1.2`) multipliers, then 7.5% VAT and the ₦2,500 nightly levy — and `hotel/assets/room.js` mirrors that arithmetic so the page and the invoice never disagree.
-- Gym trials require **explicit consent** to be contacted.
+* The restaurant is **closed on Mondays** — that date is rejected with a readable message, not a generic error.
+* A reservation's **time must belong to the chosen sitting**. Lunch only offers 12:00–14:00, dinner 18:30–21:00, and the form repopulates the time list when the sitting changes.
+* **Parties of seven or more are refused** by the form and told to call, because the counter seats sixteen.
+* A hotel **departure must be after arrival**; nights and total are computed server-side rather than trusted from the client.
+* Hotel rates are seasonal. The server applies the festive (`×1.35`) and Valentine (`×1.2`) multipliers, then 7.5% VAT and the ₦2,500 nightly levy — and `hotel/assets/room.js` mirrors that arithmetic so the page and the invoice never disagree.
+* Gym trials require **explicit consent** to be contacted.
 
 **Rate limiting.** Six submissions per IP per ten-minute sliding window, shared across all three sites. The map is swept on an interval and `.unref()`d so it never holds the process open.
 
@@ -137,9 +137,9 @@ Other front-end details:
 
 ---
 
-## What each site demonstrates
+## SITES PROPERTIES
 
-**Forge Athletic (gym)** — a brochure site that still has to convert. Five pages, a timetable, a duotone gallery with a lightbox, tabbed programme descriptions, a scroll progress rail, and a light/dark theme toggle. The booking form is the only thing that touches the server.
+**Forge Athletic (gym)**  a brochure site that still has to convert. Five pages, a timetable, a duotone gallery with a lightbox, tabbed programme descriptions, a scroll progress rail, and a light/dark theme toggle. The booking form is the only thing that touches the server.
 
 **SEIZE (restaurant)** — the opposite instinct: almost no imagery above the fold, and the type does the work. A full menu page with lunch/dinner tabs and dietary filtering, and a reservation form whose time field depends on the sitting field.
 
@@ -147,7 +147,7 @@ Other front-end details:
 
 ---
 
-## Honest limitations
+## TO EXPECT
 
 This is a portfolio piece, not a production booking system. Specifically:
 
