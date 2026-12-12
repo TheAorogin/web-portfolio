@@ -1,4 +1,4 @@
-# Web portfolio — three sites, one server
+# Web portfolio  three sites, one server
 
 Three complete, self-contained websites for three fictional Lagos businesses, plus a single Node process that serves all of them and stores their form submissions.
 
