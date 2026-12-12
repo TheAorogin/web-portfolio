@@ -1,0 +1,204 @@
+/* MAISON ADÉ — Tailwind v4 entry point.
+   Build: npm run build:css:hotel  →  hotel/assets/style.css
+
+   The house stylesheet — the one whose type scale, rules and surfaces were
+   read off Aman's published CSS — is not rewritten. It moved to
+   src/hotel-base.css and is imported into the components layer, so every
+   class name the six pages and app.js/room.js depend on keeps working while
+   utilities and the additions below can override it.
+
+   Preflight is skipped: the base sheet already resets, and a second reset
+   stacked on top is how a hotel ends up 3px off its own grid. */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./hotel-base.css" layer(components);
+
+@theme {
+  /* Pointed at the house variables, not copied hex, so a utility is always
+     the same colour the stylesheet means. */
+  --color-paper: var(--paper);
+  --color-bone: var(--bone);
+  --color-sand: var(--sand);
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-stone: var(--stone);
+  --color-brass: var(--brass);
+
+  /* The one colour this house does not have. It exists only inside the
+     button hover, never as a static surface. */
+  --color-champagne: #c9a86a;
+  --color-champagne-light: #f7e8c7;
+
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@property --slit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  /* ── the champagne door ──────────────────────────────────────────
+     Same mechanism as SEIZE and FORGE — two leaves hinged at the outer
+     edges swing inward and a slit of light widens between them — but here
+     the light is champagne: warm gold panels, a pale gold gap, and bubbles
+     rising through it.
+
+     Aman has no accent colour, so this is the only place gold appears on
+     the site, and only while you are hovering. At rest the button is still
+     black, white and warm grey. */
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --door: rgba(201, 168, 106, 0.22);
+    --light: rgba(247, 232, 199, 0.95);
+    --bubble: rgba(255, 248, 230, 0.85);
+    --slit: 0px;
+
+    /* Three layers, painted top to bottom:
+       1 & 2  bubbles — each tile is exactly as wide as the slit, so they
+              are invisible at rest (--slit: 0px) and appear in the gap as
+              it opens, never across the whole button;
+       3      the slit itself. */
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--bubble) 1.2px, transparent 1.8px),
+      radial-gradient(circle at 50% 50%, var(--bubble) 0.9px, transparent 1.4px),
+      linear-gradient(
+        to right,
+        transparent calc(50% - var(--slit)),
+        var(--light) 50%,
+        transparent calc(50% + var(--slit))
+      );
+    background-size: var(--slit) 14px, var(--slit) 22px, 100% 100%;
+    background-position: 50% 0, 50% 0, 50% 50%;
+    background-repeat: repeat-y, repeat-y, no-repeat;
+
+    transition: background-color 0.4s var(--ease-out-quart),
+                color 0.4s var(--ease-out-quart),
+                border-color 0.4s var(--ease-out-quart),
+                --slit 0.75s var(--ease-out-quart);
+  }
+
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    margin: 0;
+    opacity: 0;
+    background-color: var(--door);
+    backface-visibility: hidden;
+  }
+  .btn::before { right: 50%; transform-origin: left center; }
+  .btn::after { left: 50%; transform-origin: right center; }
+
+  .btn:hover { --slit: 18px; }
+
+  .btn:hover::before { animation: maison-door-l 0.78s var(--ease-out-quart) both; }
+  .btn:hover::after { animation: maison-door-r 0.78s var(--ease-out-quart) both; }
+
+  /* Bubbles climb while the doors are open. Two tiles of different heights
+     so they do not rise in lockstep. */
+  .btn:hover { animation: maison-bubbles 1.15s linear infinite; }
+
+  /* The hovers are restated with background-color. The base rules use the
+     `background` shorthand, which would wipe the slit and bubbles out from
+     under the doors. */
+  .btn:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+  .btn-fill:hover {
+    background-color: #404040;
+    border-color: #404040;
+    color: #fff;
+  }
+  .btn-brass:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  .btn-light:hover {
+    background-color: #fff;
+    color: var(--ink);
+    border-color: #fff;
+  }
+  .btn:disabled:hover {
+    background-color: transparent;
+    color: inherit;
+  }
+  .btn-fill:disabled:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* A disabled button must not open its doors. */
+  .btn:disabled::before,
+  .btn:disabled::after { animation: none !important; opacity: 0 !important; }
+  .btn:disabled { animation: none !important; }
+}
+
+@layer utilities {
+  [data-spot] { position: relative; isolation: isolate; }
+  [data-spot]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--sx, 50%) var(--sy, 50%),
+      rgba(201, 168, 106, 0.09),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-quart);
+  }
+  [data-spot]:hover::after { opacity: 1; }
+
+  [data-magnetic] {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    will-change: transform;
+  }
+}
+
+@keyframes maison-door-l {
+  0%   { opacity: 0; transform: perspective(360px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(360px) rotateY(72deg); }
+  100% { opacity: 0; transform: perspective(360px) rotateY(72deg); }
+}
+
+@keyframes maison-door-r {
+  0%   { opacity: 0; transform: perspective(360px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(360px) rotateY(-72deg); }
+  100% { opacity: 0; transform: perspective(360px) rotateY(-72deg); }
+}
+
+@keyframes maison-bubbles {
+  from { background-position: 50% 0, 50% 0, 50% 50%; }
+  to   { background-position: 50% -14px, 50% -22px, 50% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { --slit: 0px !important; animation: none !important; }
+  .btn::before,
+  .btn::after { animation: none !important; opacity: 0 !important; }
+  [data-magnetic] { transform: none !important; }
+}
