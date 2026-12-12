@@ -102,10 +102,12 @@
     border-color: rgba(242, 236, 226, 0.38);
     color: var(--color-bone);
 
-    /* Door palette — overridden per variant. --light is tuned against the
-       *hover* background, since that is what it shines through. */
-    --door: rgba(242, 236, 226, 0.14);
-    --light: rgba(255, 250, 240, 0.55);
+    /* Door palette — overridden per variant. The leaf is *darker* than the
+       hover fill on purpose: dark panels parting onto a lit interior is what
+       makes it read as a door, and a leaf the same colour as the fill is
+       invisible by the time the background has finished changing. */
+    --door: rgba(14, 13, 12, 0.22);
+    --light: rgba(255, 255, 255, 0.8);
     --slit: 0px;
 
     /* The light behind the doors. Sits under them, so it only shows once
@@ -131,40 +133,34 @@
     inset: 0;
     z-index: -1;              /* above the button's own background, below its label */
     pointer-events: none;
-    transition: transform 0.7s var(--ease-out-quart),
-                border-color 0.4s var(--ease-out-quart);
+    opacity: 0;
     backface-visibility: hidden;
   }
 
   /* Left leaf — hinged on the left edge, right leaf hinged on the right,
      so they swing outward and away, the way a door opens when you look in.
-     Both are blank until hover: the button at rest must look untouched,
-     with no seam down its middle. */
+     Flat tint, not a gradient: a gradient reads as a vignette, a flat panel
+     with a hard leading edge reads as a door. Both are blank until hover, so
+     the button at rest has no seam down its middle. */
   .btn::before {
     right: 50%;
     transform-origin: left center;
-    border-right: 1px solid transparent;
+    background-color: var(--door);
   }
   .btn::after {
     left: 50%;
     transform-origin: right center;
-    border-left: 1px solid transparent;
+    background-color: var(--door);
   }
 
   .btn:hover { --slit: 16px; }
 
-  /* The tint deepens toward the free edge, which makes each half read as a
-     panel rather than a flat block — and once the leaf has swung away that
-     bright edge has rotated out of sight, so the settled state is a clean
-     button with light down its middle, not two stray hairlines. */
-  .btn:hover::before {
-    transform: perspective(340px) rotateY(68deg);
-    background-image: linear-gradient(to right, transparent, var(--door));
-  }
-  .btn:hover::after {
-    transform: perspective(340px) rotateY(-68deg);
-    background-image: linear-gradient(to left, transparent, var(--door));
-  }
+  /* A keyframe rather than a transition, because the leaf has to fade out as
+     it reaches full swing. Left edge-on against the hinge it reads as a grey
+     smudge; the base state is already opacity 0, so losing the animation on
+     mouse-out is invisible. */
+  .btn:hover::before { animation: seize-door-l 0.72s var(--ease-out-quart) both; }
+  .btn:hover::after { animation: seize-door-r 0.72s var(--ease-out-quart) both; }
 
   .btn:hover {
     background-color: var(--color-bone);
@@ -176,8 +172,8 @@
     background-color: var(--color-brass);
     border-color: var(--color-brass);
     color: #17130c;
-    --door: rgba(23, 19, 12, 0.2);
-    --light: rgba(255, 252, 245, 0.85);
+    --door: rgba(14, 13, 12, 0.2);
+    --light: rgba(255, 255, 255, 0.85);
   }
   .btn-fill:hover {
     background-color: var(--color-bone);
@@ -194,8 +190,8 @@
     color: var(--color-brass);
     padding: 11px calc(24px - 0.24em) 11px 24px;
     letter-spacing: 0.24em;
-    --door: rgba(200, 162, 90, 0.22);
-    --light: rgba(255, 248, 232, 0.8);
+    --door: rgba(23, 19, 12, 0.26);
+    --light: rgba(255, 250, 235, 0.9);
   }
   .btn-brass:hover {
     background-color: var(--color-brass);
@@ -447,5 +443,22 @@
   /* The doors do not swing; the button still fills on hover, which is the
      part that carries meaning. */
   .btn { --slit: 0px !important; }
-  .btn::before, .btn::after { transform: none !important; }
+  .btn::before,
+  .btn::after { animation: none !important; opacity: 0 !important; }
+}
+
+@keyframes seize-door-l {
+  0%   { opacity: 0; transform: perspective(340px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(340px) rotateY(72deg); }
+  100% { opacity: 0; transform: perspective(340px) rotateY(72deg); }
+}
+
+@keyframes seize-door-r {
+  0%   { opacity: 0; transform: perspective(340px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(340px) rotateY(-72deg); }
+  100% { opacity: 0; transform: perspective(340px) rotateY(-72deg); }
 }

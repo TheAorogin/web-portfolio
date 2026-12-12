@@ -1,0 +1,211 @@
+/* FORGE ATHLETIC — Tailwind v4 entry point.
+   Build: npm run build:css:gym  →  gym/assets/style.css
+
+   The site's own stylesheet was not rewritten. It moved to src/gym-base.css
+   and is imported into the components layer, so it keeps working exactly as
+   it did — including the [data-theme] switch and the ~130 class names the
+   pages and app.js depend on — while utilities and everything added below
+   can override it.
+
+   Preflight is deliberately skipped. FORGE already ships its own reset, and
+   stacking a second one on top is how you get a 3px shift nobody can explain
+   six months later. */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./gym-base.css" layer(components);
+
+@theme {
+  /* Pointed at the site's own variables rather than copied hex values, so
+     every utility follows [data-theme] for free: `bg-ink` is whatever ink
+     means in the theme currently on. */
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-paper: var(--paper);
+  --color-dim: var(--dim);
+  --color-acid: var(--acid);
+
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --font-display: var(--display);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Registered so the light slit between the doors can tween. */
+@property --slit {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  /* ── glow tokens ─────────────────────────────────────────────────
+     Explicit per theme rather than color-mix(): the minifier emits a
+     no-support fallback that flattens a mix against `transparent` into the
+     full-strength colour, which paints a solid acid slab. Two hex values
+     in two blocks is cheaper than that bug. */
+
+  :root {
+    --acid-glow: rgba(63, 77, 0, 0.07);      /* cursor spotlight */
+    --acid-door: rgba(63, 77, 0, 0.16);      /* leaf tint */
+    --acid-lit: rgba(168, 200, 0, 0.9);      /* slit of light */
+  }
+  [data-theme="dark"] {
+    --acid-glow: rgba(217, 255, 61, 0.11);
+    --acid-door: rgba(217, 255, 61, 0.18);
+    --acid-lit: rgba(233, 255, 122, 0.95);
+  }
+
+  /* ── doors on buttons ────────────────────────────────────────────
+     Same idea as SEIZE, tuned to acid: two leaves hinged at the outer
+     edges swing inward and a slit of light widens between them. Both are
+     semi-transparent and clipped by the button, and both are blank at
+     rest so nothing shows until you hover. */
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --door: var(--acid-door);
+    --light: var(--acid-lit);
+    --slit: 0px;
+    background-image: linear-gradient(
+      to right,
+      transparent calc(50% - var(--slit)),
+      var(--light) 50%,
+      transparent calc(50% + var(--slit))
+    );
+    transition: background-color 0.2s var(--ease-out-quart),
+                color 0.2s var(--ease-out-quart),
+                border-color 0.2s var(--ease-out-quart),
+                --slit 0.65s var(--ease-out-quart);
+  }
+
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* `.btn-solid::after` used to draw the arrow with `margin-left: 10px`,
+       which would now shove the right-hand door off centre. */
+    margin: 0;
+    opacity: 0;
+    backface-visibility: hidden;
+  }
+  .btn::before {
+    right: 50%;
+    transform-origin: left center;
+    background-color: var(--door);
+  }
+  .btn::after {
+    left: 50%;
+    transform-origin: right center;
+    background-color: var(--door);
+  }
+
+  .btn:hover { --slit: 12px; }
+
+  /* A keyframe rather than a transition, because the leaf has to fade out as
+     it reaches full swing. A transition can only run from A to B; the leaf
+     left sitting edge-on against the hinge reads as a grey smudge. The base
+     state is already opacity 0, so losing the animation on mouse-out is
+     invisible — the doors are gone by then. */
+  .btn:hover::before { animation: forge-door-l 0.72s var(--ease-out-quart) both; }
+  .btn:hover::after { animation: forge-door-r 0.72s var(--ease-out-quart) both; }
+
+  /* Restated with background-color, not the `background` shorthand — the
+     shorthand would wipe the slit out from under the doors. These have to
+     follow the base rules, because `.btn-solid:hover` and `.btn-ghost:hover`
+     would otherwise lose to the `.btn:hover` declared above. */
+  .btn:hover {
+    background-color: var(--acid);
+    color: var(--ink);
+  }
+  .btn-solid:hover {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+  .btn-ghost:hover {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .btn-solid {
+    --door: rgba(10, 10, 11, 0.2);
+    --light: rgba(255, 255, 255, 0.9);
+  }
+  .btn-ghost {
+    --door: rgba(244, 244, 241, 0.16);
+    --light: rgba(255, 255, 255, 0.88);
+  }
+
+  /* The arrow used to be `.btn-solid::after { content: "→" }`. That pseudo
+     is the right-hand door now, so the arrow is real markup and this puts
+     back what the old rule did. */
+  .btn-solid .arw {
+    margin-left: 10px;
+    transition: transform 0.2s ease;
+  }
+  .btn-solid.btn-sm .arw { margin-left: 8px; }
+  .btn-solid:hover .arw { transform: translateX(4px); }
+}
+
+@layer utilities {
+  /* Cursor spotlight on cards. Acid-tinted, because in this palette the
+     accent is the only thing allowed to glow. */
+  [data-spot] { position: relative; isolation: isolate; }
+  [data-spot]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      220px circle at var(--sx, 50%) var(--sy, 50%),
+      var(--acid-glow),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-quart);
+  }
+  [data-spot]:hover::after { opacity: 1; }
+
+  /* Magnetic pull, written by motion.js each frame. */
+  [data-magnetic] {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { --slit: 0px !important; }
+  .btn::before,
+  .btn::after { animation: none !important; opacity: 0 !important; }
+  [data-magnetic] { transform: none !important; }
+}
+
+@keyframes forge-door-l {
+  0%   { opacity: 0; transform: perspective(320px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(320px) rotateY(72deg); }
+  100% { opacity: 0; transform: perspective(320px) rotateY(72deg); }
+}
+
+@keyframes forge-door-r {
+  0%   { opacity: 0; transform: perspective(320px) rotateY(0deg); }
+  18%  { opacity: 1; }
+  55%  { opacity: 0.85; }
+  82%  { opacity: 0; transform: perspective(320px) rotateY(-72deg); }
+  100% { opacity: 0; transform: perspective(320px) rotateY(-72deg); }
+}

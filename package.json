@@ -8,8 +8,14 @@
     "start": "node server/server.js",
     "dev": "node --watch server/server.js",
     "build": "npm run build:css",
-    "build:css": "tailwindcss -i src/restaurant.css -o restaurant/assets/style.css --minify",
-    "watch:css": "tailwindcss -i src/restaurant.css -o restaurant/assets/style.css --watch"
+    "build:css": "npm run build:css:restaurant && npm run build:css:gym && npm run build:css:hotel",
+    "build:css:restaurant": "tailwindcss -i src/restaurant.css -o restaurant/assets/style.css --minify",
+    "build:css:gym": "tailwindcss -i src/gym.css -o gym/assets/style.css --minify",
+    "build:css:hotel": "tailwindcss -i src/hotel.css -o hotel/assets/style.css --minify",
+    "watch:css": "npm run watch:css:restaurant",
+    "watch:css:restaurant": "tailwindcss -i src/restaurant.css -o restaurant/assets/style.css --watch",
+    "watch:css:gym": "tailwindcss -i src/gym.css -o gym/assets/style.css --watch",
+    "watch:css:hotel": "tailwindcss -i src/hotel.css -o hotel/assets/style.css --watch"
   },
   "engines": {
     "node": ">=18"
