@@ -76,7 +76,7 @@ Beyond field shapes, the validators encode business rules:
 
 No frameworks, no build step, no bundler. Every page is a single HTML file with one shared stylesheet and one shared script per site.
 
-- **Images** are hotlinked from Unsplash's CDN at explicit widths, so the repo stays small and pages stay fast. Consequence: the sites need a network connection to look right. Swap them for local files before any real deployment.
+- **Images are self-hosted** under `<site>/assets/img/`, downloaded from Unsplash once at a capped 1200px width and quality 58. Nothing is fetched from a third-party CDN at runtime, so the sites work offline and load on a slow connection. Total image payload is about 5.4 MB across 41 files, largest 395 KB.
 - **Fonts** are loaded from Google Fonts, with `display=swap` so text paints immediately in the fallback.
 - **Motion** on the gym site is driven by `IntersectionObserver` — reveal-on-scroll, counters, and the section progress rail. Nothing animates off-screen. All three sites ship a `prefers-reduced-motion` block that flattens transitions and disables hover transforms.
 - **The bistro menu** filters by dietary tag in place. Tags live in a `data-tags` attribute; the filter chips read them and hide non-matching rows, with an empty state when nothing matches.
@@ -103,7 +103,6 @@ This is a portfolio piece, not a production booking system. Specifically:
 - **Rate limiting is in-memory**, so it resets on restart and does not work across multiple processes.
 - **The gym newsletter form is a demo control** — it validates and confirms, but has no endpoint behind it.
 - **There is no 404 page.** Unknown paths return JSON.
-- **Images are hotlinked**, as noted above.
 
 Each of these is a deliberate scope decision for a static-site-plus-form build, and each is a known next step rather than an oversight.
 
@@ -113,4 +112,4 @@ Each of these is a deliberate scope decision for a static-site-plus-form build, 
 
 MIT. The businesses, names, addresses, phone numbers and prices are invented; any resemblance to a real Lagos restaurant, gym or hotel is coincidental.
 
-Photography is from [Unsplash](https://unsplash.com) under the Unsplash Licence and is hotlinked, not redistributed here.
+Photography is from [Unsplash](https://unsplash.com) under the Unsplash Licence. The files are included here at reduced size for the demo; the photographers are credited on Unsplash.

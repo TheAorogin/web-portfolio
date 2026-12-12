@@ -8,3 +8,6 @@ Thumbs.db
 
 # local screenshot scratch
 shots/
+
+# local backups made before edits
+backups/
