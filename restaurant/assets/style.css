@@ -119,6 +119,15 @@ p:last-child { margin-bottom: 0; }
 
 .btn:hover { background: var(--bone); color: var(--ink); border-color: var(--bone); }
 
+/* Magnetic pull. assets/magnetic.js writes --mag-x/--mag-y on each frame;
+   the transform below only reads them. Deliberately no transition here —
+   the loop already damps the movement, and a transition on top of it
+   makes the element feel rubbery. */
+[data-magnetic] {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  will-change: transform;
+}
+
 .btn-fill { background: var(--brass); border-color: var(--brass); color: #17130c; }
 .btn-fill:hover { background: #d9b876; border-color: #d9b876; color: #17130c; }
 
@@ -811,5 +820,8 @@ p:last-child { margin-bottom: 0; }
     scroll-behavior: auto !important;
   }
   .marquee > div { animation: none; }
+  /* The script bails out on its own, but a user can flip the setting
+     mid-session; this keeps the elements still either way. */
+  [data-magnetic] { transform: none !important; }
   .figure:hover img { transform: none; }
 }

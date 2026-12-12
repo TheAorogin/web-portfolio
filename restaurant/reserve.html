@@ -17,7 +17,7 @@
 
 <nav class="nav">
   <div class="nav-in">
-    <a class="brand" href="index.html" aria-label="SEIZE — home">
+    <a class="brand" data-magnetic="4" href="index.html" aria-label="SEIZE — home">
       <img class="brand-mark" src="assets/mark.svg" alt="" width="30" height="30">
       <span class="wordmark">SEIZE</span>
     </a>
@@ -28,7 +28,7 @@
       <a href="menu.html">The menu</a>
       <a href="visit.html">Visit</a>
       <a href="visit.html#private">Private dining</a>
-      <a class="btn btn-sm btn-brass" href="reserve.html" aria-current="page">Reserve</a>
+      <a class="btn btn-sm btn-brass" data-magnetic="6" href="reserve.html" aria-current="page">Reserve</a>
     </div>
   </div>
 </nav>
@@ -77,7 +77,7 @@
         <p class="lede" style="font-size:14px;margin-bottom:22px">We are closed Sunday and Monday. The room seats sixteen, so a sitting can genuinely be full — the next step shows what is actually left.</p>
 
         <div class="row-actions">
-          <button class="btn btn-fill" type="button" id="toSlots">See available times</button>
+          <button class="btn btn-fill" data-magnetic="6" type="button" id="toSlots">See available times</button>
         </div>
       </section>
 
@@ -87,8 +87,8 @@
         <p class="label" id="slotLine" style="margin-bottom:22px">&nbsp;</p>
         <div id="slots"></div>
         <div class="row-actions">
-          <button class="btn" type="button" data-back="1">&larr; Date</button>
-          <button class="btn btn-fill" type="button" id="toDetails" disabled>Continue</button>
+          <button class="btn" data-magnetic="6" type="button" data-back="1">&larr; Date</button>
+          <button class="btn btn-fill" data-magnetic="6" type="button" id="toDetails" disabled>Continue</button>
         </div>
       </section>
 
@@ -142,8 +142,8 @@
           </label>
 
           <div class="row-actions">
-            <button class="btn" type="button" data-back="2">&larr; Sitting</button>
-            <button class="btn btn-fill" type="submit">Review</button>
+            <button class="btn" data-magnetic="6" type="button" data-back="2">&larr; Sitting</button>
+            <button class="btn btn-fill" data-magnetic="6" type="submit">Review</button>
           </div>
         </form>
       </section>
@@ -154,8 +154,8 @@
         <div id="review"></div>
         <div class="alert" id="submitAlert" style="margin-top:22px"></div>
         <div class="row-actions">
-          <button class="btn" type="button" data-back="3">&larr; Details</button>
-          <button class="btn btn-fill" type="button" id="confirm">Confirm the table</button>
+          <button class="btn" data-magnetic="6" type="button" data-back="3">&larr; Details</button>
+          <button class="btn btn-fill" data-magnetic="6" type="button" id="confirm">Confirm the table</button>
         </div>
         <p style="font-size:11.5px;color:var(--bone-faint);margin-top:20px;line-height:1.6">Nothing is charged here. We hold the table and send a payment link the same day. This is a demonstration build.</p>
       </section>
@@ -171,7 +171,7 @@
           <div class="ref" id="refOut">—</div>
           <p style="font-size:11.5px;color:var(--bone-faint)">Quote this reference if you call.</p>
           <div class="row-actions" style="justify-content:center">
-            <a class="btn" href="index.html">Back</a>
+            <a class="btn" data-magnetic="6" href="index.html">Back</a>
           </div>
         </div>
       </section>
@@ -197,5 +197,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/magnetic.js" defer></script>
 </body>
 </html>
