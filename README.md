@@ -7,7 +7,7 @@ The point of the repo is range. Each site is a different industry, a different v
 | Site | Business | Direction | Pages |
 |---|---|---|---|
 | [`gym/`](gym/) | Forge Athletic — small-group strength gym, Lekki | Sharp, athletic, high-contrast. Space Grotesk + acid green. | 5 |
-| [`restaurant/`](restaurant/) | SEIZE — sixteen-seat counter restaurant, Ikoyi | Editorial, typographic, dense. Fraunces + oxblood. | 4 |
+| [`restaurant/`](restaurant/) | SEIZE — sixteen-seat counter restaurant, Ikoyi | Editorial, typographic, dense. Instrument Serif + brass. | 4 |
 | [`hotel/`](hotel/) | Maison Adé — fourteen-room house hotel, Victoria Island | Quiet luxury, sparse, photographic. Spectral + Source Sans 3. | 6 |
 
 Plus a hub page (`/`) that links to all three, and an admin inbox (`/admin.html`) that reads every submission from all three sites in one place.
@@ -16,7 +16,7 @@ Plus a hub page (`/`) that links to all three, and an admin inbox (`/admin.html`
 
 ## Running it
 
-Requires **Node 18 or newer**. There are **no dependencies** — nothing to install, no build step.
+Requires **Node 18 or newer**. The server has **no runtime dependencies** — `node server/server.js` is the whole backend, and the compiled stylesheets are committed, so a fresh clone runs as-is.
 
 **Windows** — double-click `start.bat`, or from a terminal:
 
@@ -46,6 +46,19 @@ set PORT=3210 && set ADMIN_TOKEN=your-secret && start.bat   # Windows
 ```
 
 The admin inbox at `/admin.html` asks for that token once and keeps it in `sessionStorage` for the tab's lifetime.
+
+### Changing the CSS
+
+Each site's stylesheet is generated. The source lives in `src/`, the output in `<site>/assets/style.css`, and the output is committed — so you only need this if you are editing the CSS:
+
+```bash
+npm install          # Tailwind CLI, the only dev dependency
+npm run build        # all three sites
+npm run build:css:hotel        # or just one
+npm run watch:css:gym          # rebuild on save while you work
+```
+
+Tailwind scans the source HTML at **build time**. A utility class you add to a page does not exist until the build runs — which is the one sharp edge of this setup, and the reason the output is committed rather than built on deploy.
 
 ### What runs where
 
@@ -92,21 +105,32 @@ Beyond field shapes, the validators encode business rules:
 
 ## Front-end notes
 
-No frameworks, no CSS libraries, no page builders, no build step, no bundler. Every page is a single HTML file with one shared stylesheet and one shared script per site.
+**Tailwind v4, no component library.** Three separate builds — `src/restaurant.css`, `src/gym.css`, `src/hotel.css` — each compiled to its own site's `assets/style.css`. No daisyUI or equivalent: a component library ships every component whether a page uses it or not, which is how the same 22 KB stylesheet once became 160 KB.
 
-That is a deliberate choice, and it is worth being explicit about what it buys and what it costs:
+The three sites did not all arrive the same way, and that was a judgement call per site rather than a shortcut:
 
-- **The design is the work.** Each site is a different visual language. A CSS framework ships one grid, one spacing scale and one component vocabulary; three sites built on it look like three themes of the same template, which defeats the point of the portfolio.
+- **SEIZE was rewritten.** Four pages, one palette, no theme switch. Its 22 KB stylesheet is now utility markup on the pages plus a small component layer for the things that genuinely cannot be a class — the buttons, chips, slots, and the fragments `app.js` assembles as strings at runtime.
+- **FORGE and MAISON ADÉ were not.** Both are far more entangled: ~130 class names the pages and JS query, a `[data-theme]` switch on the gym, and a hotel type scale measured from a real five-star stylesheet. Rewriting either would have been a week of churn for no visible gain and real regression risk. Instead their existing CSS moved verbatim into `src/*-base.css`, is imported into the **components layer**, and is now the foundation utilities override. `@theme` maps `--color-ink` to `var(--ink)` rather than a copied hex, so utilities follow the theme switch for free.
+
+Preflight is skipped on the gym and hotel builds. Both already ship their own reset, and stacking Tailwind's on top is how a site acquires a 3px shift nobody can explain six months later.
+
+That is the honest trade: SEIZE is idiomatic Tailwind; the other two are Tailwind as a build layer and a utility vocabulary over a design system that already worked.
+
+What the framework buys and costs:
+
+- **The design is still the work.** Each site is a different visual language, and `@theme` is what keeps them apart — three different palettes, three type scales, three easings, from one toolchain.
 - **The hotel stylesheet is measured, not invented.** Its type scale, tracking, colour surfaces, rule weights, container width and button geometry were extracted from the published CSS of a real five-star hotel site — `1rem` on a 14px root, `1.45` line-height, `0.057rem` letter-spacing, `#313131` body on `#fcfaf7`, a 72px display cap, a 1440px container, and `.8em 4em` buttons. Those are the actual token values, not an approximation of the look. Where that site's commercial typefaces were not licensed, the free fallbacks its own stylesheet already names are used at identical metrics.
 - **Nothing is downloaded at runtime that isn't a font.** All photography is self-hosted under `<site>/assets/img/`, so the sites work offline and load on a slow connection.
-- **The cost:** about 1,750 lines of hand-written CSS for the hotel alone, and no component reuse across pages beyond copy-and-edit. A design system holds that together — custom properties for every colour, size and rhythm, defined once at the top of the file. It is more maintenance than a utility framework, and it is the reason the three sites don't look alike.
+- **The cost:** a build step. `npm run build` has to run after any markup change that introduces a new utility class, and the compiled output is committed so the server and the launchers stay dependency-free.
 
 Other front-end details:
 
 - **Images are self-hosted** under `<site>/assets/img/`, downloaded from Unsplash once at a capped width and quality. 93 files, about 12 MB total across all three sites, largest 520 KB.
 - **Fonts** are loaded from Google Fonts, with `display=swap` so text paints immediately in the fallback.
 - **Motion** on the gym site is driven by `IntersectionObserver` — reveal-on-scroll, counters, and the section progress rail. Nothing animates off-screen.
-- **Reveal animations are progressive enhancement.** The hidden state lives behind `html.js`, and a timeout fallback reveals anything on screen — so a failed observer can never leave a section blank. All three sites ship a `prefers-reduced-motion` block that flattens transitions and disables hover transforms.
+- **Every button opens like a pair of doors.** Two leaves hinged at the outer edges swing inward and a slit of light widens between them. Both leaves are semi-transparent, clipped by the button's own overflow, and blank at rest — the resting button has no seam down its middle. The tint is per variant, so the door is always the colour of the button it belongs to: bone at SEIZE, acid at FORGE, and champagne at Maison Adé, where the light is pale gold and bubbles rise through the gap. It is a keyframe rather than a transition because the leaf has to fade out as it reaches full swing — left edge-on against the hinge it reads as a grey smudge.
+- **The slit is animated with a registered custom property.** `@property --slit` makes a bare length tweenable, so `background-image` can interpolate from a 0px gap to a 16px one instead of snapping.
+- **Reveal animations are progressive enhancement.** The hidden state lives behind `html.js`, and a timeout fallback reveals anything on screen — so a failed observer can never leave a section blank. All three sites ship a `prefers-reduced-motion` block that flattens transitions, holds the doors shut, and disables hover transforms.
 - **The restaurant menu** filters by dietary tag in place. Tags live in a `data-tags` attribute; the filter chips read them and hide non-matching rows, with an empty state when nothing matches.
 - **The hotel room pages are one template.** `hotel/room.html` reads `?room=` and `hotel/assets/room.js` holds the four rooms as data — name, size, aspect, rate, prose, specs, amenities and six photographs each. Adding a fifth room is one object, not a fifth page.
 - **The hotel booking flow** is a small state machine: dates and guest counts filter the room list by capacity, nights and totals are recomputed on every change, and picking a room fills a summary panel before the enquiry form is submitted.
