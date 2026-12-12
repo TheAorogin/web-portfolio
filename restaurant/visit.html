@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit — SEIZE</title>
+<meta name="description" content="How to find SEIZE in Ikoyi, what time we open, and how to enquire about a private buy-out of the sixteen seats.">
+<meta name="theme-color" content="#0e0d0c">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="index.html">SEIZE</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="menu.html">The menu</a>
+      <a href="visit.html" aria-current="page">Visit</a>
+      <a href="visit.html#private">Private dining</a>
+      <a class="btn btn-sm btn-fill" href="reserve.html">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sec-tight" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:18px">Visit</p>
+    <h1 class="h2" style="max-width:14ch">Rumfa Close, off Glover.</h1>
+    <p class="lede" style="margin-top:22px">There is no sign. Look for the black door between the two white houses, third on the left coming from Glover Road.</p>
+  </div>
+</header>
+
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="info-grid">
+      <div>
+        <p class="label">Address</p>
+        <p>8 Rumfa Close<br>Ikoyi, Lagos</p>
+      </div>
+      <div>
+        <p class="label">Hours</p>
+        <p>Tuesday &ndash; Saturday<br>18:30 &ndash; 23:30<br>Closed Sunday &amp; Monday</p>
+      </div>
+      <div>
+        <p class="label">Contact</p>
+        <p><a href="tel:+2348000000001">+234 800 000 0001</a><br><a href="mailto:table@seize.ng">table@seize.ng</a></p>
+      </div>
+      <div>
+        <p class="label">Parking</p>
+        <p>Six spaces on the close.<br>We would rather you did not drive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="private">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h3">Private dining</h2>
+      <span class="label">The whole room</span>
+    </div>
+
+    <div class="split">
+      <div class="left">
+        <p class="lede">You can take the room. Sixteen seats, your guests, the same twelve courses, and the kitchen to yourselves from six until the last person leaves.</p>
+        <p class="lede" style="margin-top:16px">It costs what sixteen covers cost, less a little for the certainty. We do not do canapé receptions, we do not do buffets, and we do not do speeches between courses — but we will stop the menu while you make one.</p>
+        <p class="lede" style="margin-top:16px">Tell us the date and roughly how many. We will reply the same day.</p>
+
+        <div class="pricing" style="margin-top:32px">
+          <div>
+            <p class="label">Buy-out</p>
+            <b>₦1.4m</b>
+            <p style="font-size:11px;color:var(--bone-faint);margin-top:4px">sixteen covers, menu only</p>
+          </div>
+          <div>
+            <p class="label">Pairing</p>
+            <b>₦980k</b>
+            <p style="font-size:11px;color:var(--bone-faint);margin-top:4px">optional, sixteen glasses</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <form id="enquiryForm" novalidate>
+          <div class="alert" id="enqAlert"></div>
+          <div class="two-col">
+            <div class="field">
+              <label for="eName">Name</label>
+              <input id="eName" type="text" autocomplete="name" required>
+              <span class="err">Enter your full name.</span>
+            </div>
+            <div class="field">
+              <label for="eEmail">Email</label>
+              <input id="eEmail" type="email" autocomplete="email" required>
+              <span class="err">That email doesn't look right.</span>
+            </div>
+          </div>
+          <div class="two-col" style="margin-top:18px">
+            <div class="field">
+              <label for="ePhone">Phone</label>
+              <input id="ePhone" type="tel" autocomplete="tel" required>
+              <span class="err">Add a number we can reach you on.</span>
+            </div>
+            <div class="field">
+              <label for="eDate">Date</label>
+              <input id="eDate" type="date" required>
+              <span class="err">Choose a date.</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label for="eParty">How many</label>
+            <select id="eParty">
+              <option>10</option><option>12</option><option>14</option>
+              <option selected>16</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label for="eNotes">What is the occasion</label>
+            <textarea id="eNotes" placeholder="A birthday, a launch, a wedding party the night before."></textarea>
+            <span class="err">Keep it under 1000 characters.</span>
+          </div>
+
+          <div class="hidden-field" aria-hidden="true">
+            <label for="eWebsite">Website</label>
+            <input id="eWebsite" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="row-actions">
+            <button class="btn btn-fill" type="submit">Send the enquiry</button>
+          </div>
+          <p style="font-size:11px;color:var(--bone-faint);margin-top:16px">No deposit now. We reply within the day.</p>
+        </form>
+
+        <div class="confirm" id="enqDone" hidden style="padding-top:10px">
+          <div class="tick">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </div>
+          <h3 class="h3">Got it.</h3>
+          <p class="lede" style="margin:14px auto 0">We will come back to you today. If it is urgent, call the number on the left.</p>
+          <div class="ref" id="enqRef">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h3">Before you come</h2>
+      <span class="label">Four things</span>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Can I see the menu in advance?</summary>
+        <div class="answer"><p>The menu page is tonight's menu. It is written at eleven and posted by noon, so what you read on the day is what you will eat. We cannot send it a week ahead because it does not exist yet.</p></div>
+      </details>
+      <details>
+        <summary>What if someone in my party does not eat something?</summary>
+        <div class="answer"><p>Tell us when you book and the kitchen writes around it — a full vegetarian or vegan twelve is no trouble. What we cannot do is a different menu for one person on the night.</p></div>
+      </details>
+      <details>
+        <summary>Is there a dress code?</summary>
+        <div class="answer"><p>No. People come in suits and people come in whatever they wore to work. The room is warm; the kitchen is open.</p></div>
+      </details>
+      <details>
+        <summary>How late can I cancel?</summary>
+        <div class="answer"><p>Free until forty-eight hours before. Inside that we charge the menu, because the seat is one of sixteen and it will not be filled.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>SEIZE</h4>
+        <p>8 Rumfa Close, Ikoyi<br>Lagos, Nigeria</p>
+        <p style="margin-top:14px"><a href="tel:+2348000000001">+234 800 000 0001</a><br><a href="mailto:table@seize.ng">table@seize.ng</a></p>
+      </div>
+      <div>
+        <h4>Eat</h4>
+        <p><a href="menu.html">The menu</a><br><a href="reserve.html">Reserve a table</a><br><a href="visit.html#private">Private dining</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Tuesday &ndash; Saturday<br>18:30 &ndash; 23:30<br>Closed Sunday &amp; Monday</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 SEIZE. A demonstration build.</span>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

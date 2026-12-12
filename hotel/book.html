@@ -3,177 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check dates — The Arbour</title>
-<meta name="description" content="Check room availability and rates at The Arbour, Victoria Island. Enter your dates and guests to see which rooms fit.">
-<meta name="theme-color" content="#f5f2ec">
+<title>Book a stay — Maison Adé</title>
+<meta name="description" content="Check dates, choose a room and hold it at Maison Adé. Live availability, rates including VAT and levy, and a booking reference.">
+<meta name="theme-color" content="#fbf9f5">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="nav">
+<nav class="nav solid" id="nav">
   <div class="nav-in">
-    <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
-    <div class="nav-links" id="navLinks">
-      <a href="rooms.html">Rooms</a>
-      <a href="book.html" aria-current="page">Check dates</a>
-      <a href="index.html#house">The house</a>
-      <a class="btn btn-fill" href="book.html">Book</a>
+    <div class="nav-left">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="rooms.html">Rooms</a>
+        <a href="house.html">The house</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="house.html#faq">Questions</a>
+      </div>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <a class="wordmark" href="index.html">Maison Adé<small>Victoria Island</small></a>
+    <div class="nav-right">
+      <a class="nav-tel" href="tel:+2348000000002">+234 800 000 0002</a>
+      <a class="btn btn-sm" href="book.html" aria-current="page">Reserve</a>
+    </div>
   </div>
 </nav>
 
-<main id="main">
+<header class="pagehead" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Maison Adé</a><span>/</span><span>Book a stay</span></p>
+    <h1 class="h1">Four steps, and<br>we hold the room.</h1>
+    <p class="lede" style="margin-top:24px">No card at the time of booking. We confirm by email, send a payment link within the hour, and nothing is charged until you arrive.</p>
+  </div>
+</header>
 
-  <section style="padding-bottom:0">
-    <div class="wrap">
-      <p class="label" style="margin-bottom:22px">Availability</p>
-      <h1 class="display" style="font-size:clamp(38px,5.6vw,74px)">Pick your<br>dates.</h1>
-      <p class="lede" style="margin-top:26px">We hold fourteen rooms, so nothing here is ever really full — but weekends go early. Rates include breakfast and taxes.</p>
-    </div>
-  </section>
+<div class="wrap" style="margin-top:clamp(30px,3.6vw,50px)">
+  <div class="steps" id="steps">
+    <div class="step on" data-step="1"><b>01</b> Dates</div>
+    <div class="step" data-step="2"><b>02</b> Room</div>
+    <div class="step" data-step="3"><b>03</b> Details</div>
+    <div class="step" data-step="4"><b>04</b> Review</div>
+  </div>
 
-  <section style="padding-top:clamp(32px,4vw,52px)">
-    <div class="wrap">
+  <div class="book-grid">
+    <div>
 
-      <form id="searchForm" novalidate style="border:1px solid var(--line);background:var(--linen);padding:clamp(20px,3vw,32px)">
-        <div class="avail-grid" style="grid-template-columns:repeat(4,1fr) auto">
-          <div class="field">
-            <label for="arrive">Arrive</label>
-            <input id="arrive" name="arrive" type="date" required>
-            <p class="err">Pick an arrival date.</p>
+      <!-- step 1 -->
+      <section class="panel on" data-panel="1">
+        <div class="cal-head">
+          <strong id="calTitle">Month</strong>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Previous month">&#8592;</button>
+            <button type="button" id="calNext" aria-label="Next month">&#8594;</button>
           </div>
-          <div class="field">
-            <label for="depart">Depart</label>
-            <input id="depart" name="depart" type="date" required>
-            <p class="err">Departure must be after arrival.</p>
-          </div>
+        </div>
+        <div class="cal-dow">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span><i class="k-range"></i>Your stay</span>
+          <span><i class="k-off"></i>Unavailable</span>
+          <span>Two nights minimum when the stay includes a Friday or Saturday.</span>
+        </div>
+
+        <div class="two-col" style="margin-top:30px">
           <div class="field">
             <label for="guests">Guests</label>
-            <select id="guests" name="guests">
-              <option>1</option><option selected>2</option><option>3</option><option>4</option>
+            <select id="guests">
+              <option>1</option><option selected>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
             </select>
           </div>
           <div class="field">
-            <label for="rooms">Rooms</label>
-            <select id="rooms" name="rooms">
+            <label for="roomsSel">Rooms</label>
+            <select id="roomsSel">
               <option selected>1</option><option>2</option><option>3</option>
             </select>
           </div>
-          <button class="btn btn-fill" type="submit">Check</button>
-        </div>
-      </form>
-
-      <div class="results" id="results" aria-live="polite"></div>
-
-      <div id="enquiryBlock" style="display:none;margin-top:56px;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,52px)">
-        <div class="sec-head" style="margin-bottom:30px">
-          <h2 style="font-size:clamp(26px,3vw,38px)">Hold this room</h2>
-          <p class="label" id="selectionLabel">—</p>
         </div>
 
-        <div class="intro-split" style="grid-template-columns:1.05fr 0.95fr;align-items:start">
-          <form id="enquiryForm" novalidate>
-            <div class="two">
-              <div class="field">
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-                <p class="err">Please tell us your name.</p>
-              </div>
-              <div class="field">
-                <label for="phone">Phone</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-                <p class="err">A number we can reach you on.</p>
-              </div>
+        <div class="row-actions">
+          <button class="btn btn-fill" type="button" id="toRooms" disabled>See available rooms</button>
+        </div>
+      </section>
+
+      <!-- step 2 -->
+      <section class="panel" data-panel="2">
+        <p class="label" id="availLine" style="margin-bottom:18px">&nbsp;</p>
+        <div class="options" id="options"></div>
+        <div class="row-actions">
+          <button class="btn" type="button" data-back="1">&larr; Dates</button>
+          <button class="btn btn-fill" type="button" id="toDetails" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- step 3 -->
+      <section class="panel" data-panel="3">
+        <form id="detailsForm" novalidate>
+          <div class="alert" id="formAlert"></div>
+          <div class="two-col">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <span class="err">Enter your full name.</span>
             </div>
-
             <div class="field">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" required>
-              <p class="err">That email doesn't look right.</p>
-            </div>
-
-            <div class="field">
-              <label for="notes">Anything we should know</label>
-              <textarea id="notes" name="notes" placeholder="Late arrival, cot needed, airport pickup..."></textarea>
-            </div>
-
-            <div style="position:absolute;left:-9999px" aria-hidden="true">
-              <label for="website">Website</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <button class="btn btn-fill" type="submit">Request the room</button>
-            <p style="font-size:12px;color:var(--stone);margin-top:16px">We reply within a few hours during the day. Nothing is charged now — you pay on arrival.</p>
-          </form>
-
-          <div>
-            <dl class="info-list">
-              <div><dt>Room</dt><dd id="sumRoom">—</dd></div>
-              <div><dt>Arrive</dt><dd id="sumArrive">—</dd></div>
-              <div><dt>Depart</dt><dd id="sumDepart">—</dd></div>
-              <div><dt>Nights</dt><dd id="sumNights">—</dd></div>
-              <div><dt>Guests</dt><dd id="sumGuests">—</dd></div>
-              <div><dt>Total</dt><dd id="sumTotal">—</dd></div>
-            </dl>
-
-            <div class="thanks" id="thanks" role="status" aria-live="polite" style="margin-top:24px">
-              <h3>Request received.</h3>
-              <p>Your reference is <b id="ref" style="color:var(--ink)">—</b>. We'll confirm by email, usually within a few hours. For anything urgent, call <a href="tel:+2348000000002" style="color:var(--bronze)">+234 800 000 0002</a>.</p>
-            </div>
-
-            <div class="thanks" id="failure" role="alert" aria-live="assertive" style="border-color:#9c2b2b;margin-top:24px">
-              <h3 style="color:#9c2b2b">That didn't go through.</h3>
-              <p></p>
+              <span class="err">That email doesn't look right.</span>
             </div>
           </div>
+          <div class="two-col" style="margin-top:18px">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+              <span class="err">Add a number we can reach you on.</span>
+            </div>
+            <div class="field">
+              <label for="arriveTime">Arriving around</label>
+              <select id="arriveTime" name="arriveTime">
+                <option value="">Not sure</option>
+                <option>Before 15:00</option>
+                <option>15:00 – 18:00</option>
+                <option>18:00 – 21:00</option>
+                <option>After 21:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:18px">
+            <label for="notes">Anything we should know</label>
+            <textarea id="notes" name="notes" placeholder="Dietary needs, a late arrival, a reason to celebrate."></textarea>
+            <span class="err">Keep it under 1000 characters.</span>
+          </div>
+
+          <div class="hidden-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent">
+            <span>I am happy to be contacted about this booking, and I have read the cancellation terms.</span>
+          </label>
+
+          <div class="row-actions">
+            <button class="btn" type="button" data-back="2">&larr; Room</button>
+            <button class="btn btn-fill" type="submit">Review</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- step 4 -->
+      <section class="panel" data-panel="4">
+        <h2 class="h3" style="margin-bottom:22px">Check it over.</h2>
+        <div id="review"></div>
+        <div class="alert" id="submitAlert" style="margin-top:22px"></div>
+        <div class="row-actions">
+          <button class="btn" type="button" data-back="3">&larr; Details</button>
+          <button class="btn btn-fill" type="button" id="confirm">Hold the room</button>
         </div>
-      </div>
+        <p style="font-size:11.5px;color:var(--stone);margin-top:20px;line-height:1.6">No card is taken here. We hold the room and send a payment link within the hour. This is a demonstration build — nothing is charged.</p>
+      </section>
+
+      <!-- done -->
+      <section class="panel" data-panel="5">
+        <div class="confirm">
+          <div class="tick">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </div>
+          <h2 class="h2">Held.</h2>
+          <p class="lede" style="margin:16px auto 0">We have the room. A confirmation is on its way, and someone will write to you within the hour with a payment link.</p>
+          <div class="ref" id="refOut">—</div>
+          <p style="font-size:12px;color:var(--stone)">Quote this reference if you call.</p>
+          <div class="row-actions" style="justify-content:center">
+            <a class="btn" href="index.html">Back to the house</a>
+          </div>
+        </div>
+      </section>
 
     </div>
-  </section>
 
-</main>
+    <!-- summary -->
+    <aside class="summary" id="summary">
+      <div class="head">Your stay</div>
+      <div id="summaryBody">
+        <div class="empty-note">Pick your dates to see the rate.</div>
+      </div>
+    </aside>
+  </div>
+</div>
 
-<footer class="site">
+<footer class="footer">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
-        <p style="font-size:13px;color:var(--stone);margin-top:18px;max-width:32ch">8 Bishop Oluwole Street, Victoria Island, Lagos. The grey gate, not the blue one.</p>
-      </div>
-      <div>
-        <h4>Stay</h4>
-        <ul>
-          <li><a href="rooms.html">Rooms</a></li>
-          <li><a href="book.html">Check dates</a></li>
-          <li><a href="index.html#house">The house</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+2348000000002">+234 800 000 0002</a></li>
-          <li><a href="mailto:stay@thearbour.ng">stay@thearbour.ng</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Hours</h4>
-        <ul>
-          <li>Reception 07:00 – 19:00</li>
-          <li>Breakfast 06:30 – 10:30</li>
-          <li>Keys after 19:00</li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 The Arbour</span>
-      <span>Photography via Unsplash · demo build</span>
+    <div class="foot-base" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; 2026 Maison Adé. A demonstration build.</span>
+      <span><a href="house.html#faq">Cancellation terms</a></span>
     </div>
   </div>
 </footer>

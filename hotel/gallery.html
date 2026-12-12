@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery — Maison Adé</title>
+<meta name="description" content="The house in pictures: the courtyard at dusk, the rooms, the baths and the entrance hall.">
+<meta name="theme-color" content="#fbf9f5">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav solid" id="nav">
+  <div class="nav-in">
+    <div class="nav-left">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="rooms.html">Rooms</a>
+        <a href="house.html">The house</a>
+        <a href="gallery.html" aria-current="page">Gallery</a>
+        <a href="house.html#faq">Questions</a>
+      </div>
+    </div>
+    <a class="wordmark" href="index.html">Maison Adé<small>Victoria Island</small></a>
+    <div class="nav-right">
+      <a class="nav-tel" href="tel:+2348000000002">+234 800 000 0002</a>
+      <a class="btn btn-sm" href="book.html">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <div class="pagehead-grid">
+      <div>
+        <p class="crumb"><a href="index.html">Maison Adé</a><span>/</span><span>Gallery</span></p>
+        <h1 class="h1">The house,<br>photographed honestly.</h1>
+      </div>
+      <div>
+        <p class="lede">No wide-angle lenses, no borrowed furniture, nothing lit for the camera. Click any photograph to open it, then use the arrow keys.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sec-tight" style="padding-top:clamp(20px,2.6vw,36px)">
+  <div class="wrap">
+    <div class="gal" id="gal">
+
+      <button class="g-full" data-src="assets/img/hero.jpg">
+        <img src="assets/img/hero.jpg" alt="The entrance hall, marble floor and an arched doorway onto the courtyard" loading="lazy">
+      </button>
+
+      <button class="g-wide" data-src="assets/img/courtyard.jpg">
+        <img src="assets/img/courtyard.jpg" alt="The courtyard pool at dusk, a tiled wall and a palm behind it" loading="lazy">
+      </button>
+      <button class="g-tall" data-src="assets/img/palms.jpg">
+        <img src="assets/img/palms.jpg" alt="The pool at midday, palms against an arched wall" loading="lazy">
+      </button>
+
+      <button class="g-half" data-src="assets/img/garden-1.jpg">
+        <img src="assets/img/garden-1.jpg" alt="The Garden Room sitting area, doors open onto greenery" loading="lazy">
+      </button>
+      <button class="g-half" data-src="assets/img/garden-5.jpg">
+        <img src="assets/img/garden-5.jpg" alt="The Garden Room bed, linen curtains and a framed landscape" loading="lazy">
+      </button>
+
+      <button class="g-tall" data-src="assets/img/loft-1.jpg">
+        <img src="assets/img/loft-1.jpg" alt="The library in the Courtyard Loft, dark shelving and a low fire" loading="lazy">
+      </button>
+      <button class="g-wide" data-src="assets/img/terrace-4.jpg">
+        <img src="assets/img/terrace-4.jpg" alt="The Terrace Suite sitting room, a low sofa around a stone table" loading="lazy">
+      </button>
+
+      <button class="g-half" data-src="assets/img/garden-6.jpg">
+        <img src="assets/img/garden-6.jpg" alt="A bathroom with a deep tub and a window onto the garden" loading="lazy">
+      </button>
+      <button class="g-half" data-src="assets/img/suite-2.jpg">
+        <img src="assets/img/suite-2.jpg" alt="The second bath in the Lagoon Suite, stone surround and twin basins" loading="lazy">
+      </button>
+
+      <button class="g-wide" data-src="assets/img/suite-1.jpg">
+        <img src="assets/img/suite-1.jpg" alt="The Lagoon Suite main bedroom, bed facing the lagoon windows" loading="lazy">
+      </button>
+      <button class="g-tall" data-src="assets/img/loft-3.jpg">
+        <img src="assets/img/loft-3.jpg" alt="The mezzanine bed in the Courtyard Loft, under the original steel" loading="lazy">
+      </button>
+
+      <button class="g-half" data-src="assets/img/pergola.jpg">
+        <img src="assets/img/pergola.jpg" alt="The pergola walk beside the pool" loading="lazy">
+      </button>
+      <button class="g-half" data-src="assets/img/terrace.jpg">
+        <img src="assets/img/terrace.jpg" alt="The Terrace Suite bed, linen bedding and reading lamps" loading="lazy">
+      </button>
+
+      <button class="g-full" data-src="assets/img/gallery-2.jpg">
+        <img src="assets/img/gallery-2.jpg" alt="The bar counter in the dining room, lit from below" loading="lazy">
+      </button>
+
+    </div>
+
+    <p class="caption" style="margin-top:22px">Fourteen photographs &mdash; November, over three days</p>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8592;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" id="lbNext" aria-label="Next">&#8594;</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Maison Ad&eacute;</div>
+        <p>14 Adetokunbo Ademola Street<br>Victoria Island, Lagos</p>
+        <p style="margin-top:16px"><a href="tel:+2348000000002">+234 800 000 0002</a><br><a href="mailto:stay@maisonade.ng">stay@maisonade.ng</a></p>
+      </div>
+      <div>
+        <h4>Stay</h4>
+        <p><a href="rooms.html">Rooms and rates</a><br><a href="book.html">Book a stay</a><br><a href="gallery.html">Gallery</a></p>
+      </div>
+      <div>
+        <h4>The house</h4>
+        <p><a href="house.html">About</a><br><a href="house.html#dining">Dining</a><br><a href="house.html#faq">Questions</a></p>
+      </div>
+      <div>
+        <h4>Good to know</h4>
+        <p>Check-in 15:00<br>Check-out 11:00<br>Adults only, 14 and over</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Maison Ad&eacute;. A demonstration build.</span>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { if (window.scrollY > 40) nav.classList.add('solid'); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+</body>
+</html>

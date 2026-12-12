@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The menu — SEIZE</title>
+<meta name="description" content="Twelve courses, written each morning. Filter by dietary need and see the wine pairing for every course.">
+<meta name="theme-color" content="#0e0d0c">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="wordmark" href="index.html">SEIZE</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="menu.html" aria-current="page">The menu</a>
+      <a href="visit.html">Visit</a>
+      <a href="visit.html#private">Private dining</a>
+      <a class="btn btn-sm btn-fill" href="reserve.html">Reserve</a>
+    </div>
+  </div>
+</nav>
+
+<header class="sec-tight" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:18px">The menu</p>
+    <h1 class="h2" style="max-width:18ch">Twelve courses, written this morning.</h1>
+    <p class="lede" style="margin-top:22px">This is tonight's menu, not a sample. It changes when the market does. Filter it by what you do and do not eat — the kitchen writes around anything you tell us when you book.</p>
+  </div>
+</header>
+
+<section class="sec-tight" style="padding-top:clamp(26px,3vw,40px)">
+  <div class="wrap">
+
+    <div class="filterbar">
+      <div class="chips" id="chips">
+        <button class="chip on" data-filter="all" type="button">All twelve</button>
+        <button class="chip" data-filter="vegetarian" type="button">Vegetarian</button>
+        <button class="chip" data-filter="vegan" type="button">Vegan</button>
+        <button class="chip" data-filter="gluten-free" type="button">Gluten free</button>
+        <button class="chip" data-filter="fish" type="button">Fish</button>
+        <button class="chip" data-filter="meat" type="button">Meat</button>
+      </div>
+      <label class="search">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="q" type="search" placeholder="Search an ingredient" aria-label="Search the menu">
+      </label>
+    </div>
+
+    <p class="count" id="count">&nbsp;</p>
+
+    <div class="courses" id="courses">
+
+      <article class="course" data-tags="vegetarian gluten-free">
+        <span class="n">01</span>
+        <div>
+          <h3 class="h4">Sourdough, cultured butter, ogbono</h3>
+          <p>Baked at four this morning. The butter is cultured for three days; the ogbono is toasted and ground over the top.</p>
+          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Champagne, Blanc de Blancs</b></div>
+      </article>
+
+      <article class="course" data-tags="fish gluten-free">
+        <span class="n">02</span>
+        <div>
+          <h3 class="h4">Oyster, hibiscus, finger lime</h3>
+          <p>From the lagoon, opened to order. A hibiscus mignonette that is sharper than you expect, and finger lime from the garden.</p>
+          <div class="tags"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Muscadet, Loire</b></div>
+      </article>
+
+      <article class="course" data-tags="fish">
+        <span class="n">03</span>
+        <div>
+          <h3 class="h4">Snapper, brown butter, scotch bonnet</h3>
+          <p>Line-caught off Tarkwa Bay. Brown butter, capers, and just enough bonnet to make you reach for the wine.</p>
+          <div class="tags"><span class="tag">Fish</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Chenin, Swartland</b></div>
+      </article>
+
+      <article class="course" data-tags="meat gluten-free">
+        <span class="n">04</span>
+        <div>
+          <h3 class="h4">Short rib, palm wine, pounded yam</h3>
+          <p>Six hours in palm wine and tomato, reduced until it coats. Pounded yam croquettes, fried to order.</p>
+          <div class="tags"><span class="tag">Beef</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Syrah, Stellenbosch</b></div>
+      </article>
+
+      <article class="course" data-tags="vegetarian gluten-free">
+        <span class="n">05</span>
+        <div>
+          <h3 class="h4">Egusi, bitter leaf, smoked butter</h3>
+          <p>Egusi ground coarse rather than fine, so it keeps texture. Bitter leaf blanched three times. Smoked butter instead of palm oil.</p>
+          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Rioja Blanco, Reserva</b></div>
+      </article>
+
+      <article class="course" data-tags="fish gluten-free">
+        <span class="n">06</span>
+        <div>
+          <h3 class="h4">Prawn, coconut, scotch bonnet oil</h3>
+          <p>Tiger prawns grilled over charcoal, a coconut sauce reduced to a glaze, and a bonnet oil we make weekly.</p>
+          <div class="tags"><span class="tag">Shellfish</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Grüner Veltliner, Wachau</b></div>
+      </article>
+
+      <article class="course" data-tags="meat">
+        <span class="n">07</span>
+        <div>
+          <h3 class="h4">Goat, efo, aged pepper</h3>
+          <p>Shoulder, cooked down and pressed, then roasted hard. Efo shredded through it at the last moment.</p>
+          <div class="tags"><span class="tag">Goat</span></div>
+        </div>
+        <div class="pair">Pairing<b>Nebbiolo, Langhe</b></div>
+      </article>
+
+      <article class="course" data-tags="vegetarian">
+        <span class="n">08</span>
+        <div>
+          <h3 class="h4">Plantain, aged cheese, uziza</h3>
+          <p>Plantain three ways — roasted, dried, and as a thin crisp. Aged cheese from a farm outside Abeokuta.</p>
+          <div class="tags"><span class="tag">Vegetarian</span></div>
+        </div>
+        <div class="pair">Pairing<b>Sauternes, half bottle</b></div>
+      </article>
+
+      <article class="course" data-tags="vegetarian gluten-free">
+        <span class="n">09</span>
+        <div>
+          <h3 class="h4">Garden, cured egg, stem dressing</h3>
+          <p>Whatever came up that morning, cured yolk, and a dressing made from the stems we would otherwise throw away.</p>
+          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Assyrtiko, Santorini</b></div>
+      </article>
+
+      <article class="course" data-tags="vegan gluten-free">
+        <span class="n">10</span>
+        <div>
+          <h3 class="h4">Mango, lime leaf, coconut sorbet</h3>
+          <p>The first course of the end. Mango from the north, lime leaf steeped into the syrup, sorbet churned at six.</p>
+          <div class="tags"><span class="tag">Vegan</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Riesling, Kabinett</b></div>
+      </article>
+
+      <article class="course" data-tags="vegetarian">
+        <span class="n">11</span>
+        <div>
+          <h3 class="h4">Chocolate, palm sugar, sea salt</h3>
+          <p>Seventy per cent, from a maker in Akure. Palm sugar caramel underneath, salt on top, nothing else.</p>
+          <div class="tags"><span class="tag">Vegetarian</span></div>
+        </div>
+        <div class="pair">Pairing<b>Tawny Port, ten year</b></div>
+      </article>
+
+      <article class="course" data-tags="vegetarian gluten-free">
+        <span class="n">12</span>
+        <div>
+          <h3 class="h4">Zobo, hibiscus, wild honey</h3>
+          <p>Served cold in a small glass, as a last thing. Wild honey from Jos, and a hibiscus infusion made the day before.</p>
+          <div class="tags"><span class="tag">Vegetarian</span><span class="tag">Gluten free</span></div>
+        </div>
+        <div class="pair">Pairing<b>Nothing. On purpose.</b></div>
+      </article>
+
+    </div>
+
+    <div class="pricing">
+      <div>
+        <p class="label">The menu</p>
+        <b>₦95,000</b>
+        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">per person, twelve courses</p>
+      </div>
+      <div>
+        <p class="label">Wine pairing</p>
+        <b>₦65,000</b>
+        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">per person, optional</p>
+      </div>
+      <div>
+        <p class="label">Service</p>
+        <b>10%</b>
+        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">added, not expected twice</p>
+      </div>
+      <div>
+        <p class="label">VAT</p>
+        <b>7.5%</b>
+        <p style="font-size:11.5px;color:var(--bone-faint);margin-top:4px">included in the total</p>
+      </div>
+    </div>
+
+    <div class="row-actions">
+      <a class="btn btn-fill" href="reserve.html">Reserve a table</a>
+      <a class="btn" href="visit.html#private">Private dining</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>SEIZE</h4>
+        <p>8 Rumfa Close, Ikoyi<br>Lagos, Nigeria</p>
+        <p style="margin-top:14px"><a href="tel:+2348000000001">+234 800 000 0001</a><br><a href="mailto:table@seize.ng">table@seize.ng</a></p>
+      </div>
+      <div>
+        <h4>Eat</h4>
+        <p><a href="menu.html">The menu</a><br><a href="reserve.html">Reserve a table</a><br><a href="visit.html#private">Private dining</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p>Tuesday &ndash; Saturday<br>18:30 &ndash; 23:30<br>Closed Sunday &amp; Monday</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 SEIZE. A demonstration build.</span>
+      <span>Lagos, Nigeria</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

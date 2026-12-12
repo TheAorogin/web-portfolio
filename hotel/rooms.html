@@ -3,168 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rooms — The Arbour</title>
-<meta name="description" content="Four kinds of room at The Arbour, Victoria Island: Garden Room, Terrace Suite, Courtyard Loft and The Arbour Suite.">
-<meta name="theme-color" content="#f5f2ec">
+<title>Rooms and rates — Maison Adé</title>
+<meta name="description" content="Four room types at Maison Adé, Victoria Island. Filter by occupancy and aspect, with live rates and availability for your dates.">
+<meta name="theme-color" content="#fbf9f5">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="nav">
+<nav class="nav solid" id="nav">
   <div class="nav-in">
-    <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
-    <div class="nav-links" id="navLinks">
-      <a href="rooms.html" aria-current="page">Rooms</a>
-      <a href="book.html">Check dates</a>
-      <a href="index.html#house">The house</a>
-      <a class="btn btn-fill" href="book.html">Book</a>
+    <div class="nav-left">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="rooms.html" aria-current="page">Rooms</a>
+        <a href="house.html">The house</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="house.html#faq">Questions</a>
+      </div>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <a class="wordmark" href="index.html">Maison Adé<small>Victoria Island</small></a>
+    <div class="nav-right">
+      <a class="nav-tel" href="tel:+2348000000002">+234 800 000 0002</a>
+      <a class="btn btn-sm" href="book.html">Reserve</a>
+    </div>
   </div>
 </nav>
 
-<main id="main">
-
-  <section style="padding-bottom:0">
-    <div class="wrap">
-      <p class="label" style="margin-bottom:22px">Rooms &amp; rates</p>
-      <h1 class="display" style="font-size:clamp(38px,5.6vw,74px)">Four kinds<br>of room.</h1>
-      <p class="lede" style="margin-top:26px">All rates include breakfast, Wi-Fi and taxes. Two-night minimum on weekends, three over public holidays. Rates are per room, per night.</p>
-    </div>
-  </section>
-
-  <section style="padding-top:clamp(36px,5vw,64px)">
-    <div class="wrap">
-      <div class="rooms">
-
-        <article class="room">
-          <figure><img src="assets/img/photo-1776763255122-3d35e32aee64-1100.jpg" alt="A neatly made bed with white pillows and warm lamps" loading="lazy"></figure>
-          <div>
-            <p class="label" style="margin-bottom:12px">01</p>
-            <h3>Garden Room</h3>
-            <p class="lede" style="font-size:15px">Ground floor, opening onto the courtyard through a set of double doors. The smallest room and the quietest — no street side, no lift noise.</p>
-            <div class="meta">
-              <div><span>Sleeps</span><b>2</b></div>
-              <div><span>Size</span><b>28 m²</b></div>
-              <div><span>Bed</span><b>Queen</b></div>
-              <div><span>View</span><b>Courtyard</b></div>
-            </div>
-            <p class="from">₦145,000<i>per night</i></p>
-            <p style="margin-top:22px"><a class="btn" href="book.html">Check dates</a></p>
-          </div>
-        </article>
-
-        <article class="room flip">
-          <figure><img src="assets/img/photo-1776763018821-8feeaeeee0a5-1100.jpg" alt="A well-lit hotel room with seating and a writing desk" loading="lazy"></figure>
-          <div>
-            <p class="label" style="margin-bottom:12px">02</p>
-            <h3>Terrace Suite</h3>
-            <p class="lede" style="font-size:15px">First floor, with a private terrace looking over the courtyard. A proper desk, a chair you can sit in for an hour, and shutters that actually block the light.</p>
-            <div class="meta">
-              <div><span>Sleeps</span><b>2</b></div>
-              <div><span>Size</span><b>42 m²</b></div>
-              <div><span>Bed</span><b>King</b></div>
-              <div><span>View</span><b>Terrace</b></div>
-            </div>
-            <p class="from">₦220,000<i>per night</i></p>
-            <p style="margin-top:22px"><a class="btn" href="book.html">Check dates</a></p>
-          </div>
-        </article>
-
-        <article class="room">
-          <figure><img src="assets/img/photo-1761757821641-3b347c034042-1100.jpg" alt="A stylish bedroom with a metal bed and framed artwork" loading="lazy"></figure>
-          <div>
-            <p class="label" style="margin-bottom:12px">03</p>
-            <h3>Courtyard Loft</h3>
-            <p class="lede" style="font-size:15px">Two levels off the courtyard. Bedroom upstairs, sitting room and desk below, sofa converts for a third guest or a child.</p>
-            <div class="meta">
-              <div><span>Sleeps</span><b>3</b></div>
-              <div><span>Size</span><b>55 m²</b></div>
-              <div><span>Bed</span><b>King + sofa</b></div>
-              <div><span>View</span><b>Courtyard</b></div>
-            </div>
-            <p class="from">₦265,000<i>per night</i></p>
-            <p style="margin-top:22px"><a class="btn" href="book.html">Check dates</a></p>
-          </div>
-        </article>
-
-        <article class="room flip">
-          <figure><img src="assets/img/photo-1759264244726-adde4e4318fc-1100.jpg" alt="A neatly made bed with white linens and soft pillows" loading="lazy"></figure>
-          <div>
-            <p class="label" style="margin-bottom:12px">04</p>
-            <h3>The Arbour Suite</h3>
-            <p class="lede" style="font-size:15px">The top floor, and the only room with a bath as well as a shower. Separate sitting room, two windows, and the best light in the building in the morning.</p>
-            <div class="meta">
-              <div><span>Sleeps</span><b>4</b></div>
-              <div><span>Size</span><b>78 m²</b></div>
-              <div><span>Bed</span><b>King + 2 singles</b></div>
-              <div><span>View</span><b>Rooftops</b></div>
-            </div>
-            <p class="from">₦380,000<i>per night</i></p>
-            <p style="margin-top:22px"><a class="btn" href="book.html">Check dates</a></p>
-          </div>
-        </article>
-
+<header class="pagehead">
+  <div class="wrap">
+    <div class="pagehead-grid">
+      <div>
+        <p class="crumb"><a href="index.html">Maison Adé</a><span>/</span><span>Rooms</span></p>
+        <h1 class="h1">Four kinds of room,<br>twelve in all.</h1>
       </div>
-
-      <div class="notice" style="margin-top:40px">
-        <strong style="font-weight:400">House rules, briefly.</strong> No smoking indoors. Two-night minimum Friday and Saturday. Children welcome — cots free, extra bed ₦18,000. Dogs by arrangement, ground floor only. Cancellation is free up to 72 hours before arrival; inside that, the first night is charged.
+      <div>
+        <p class="lede">Rates below are for the dates you pick and include breakfast, VAT and the nightly levy. Peak dates cost more — the calendar on the booking page shows exactly which, and blocks the dates we cannot sell.</p>
       </div>
-    </div>
-  </section>
-
-  <div class="quote-band">
-    <div class="wrap">
-      <blockquote>“We booked two nights and stayed five. Nobody complained about the bill either.”</blockquote>
-      <cite>Guest, November 2025</cite>
     </div>
   </div>
+</header>
 
-</main>
+<div class="wrap">
+  <form class="avail" id="availForm" action="rooms.html" method="get">
+    <div class="avail-grid">
+      <div class="field">
+        <label for="arrive">Arrive</label>
+        <input id="arrive" name="arrive" type="date" required>
+      </div>
+      <div class="field">
+        <label for="depart">Depart</label>
+        <input id="depart" name="depart" type="date" required>
+      </div>
+      <div class="field">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option>1</option>
+          <option selected>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rooms">Rooms</label>
+        <select id="rooms" name="rooms">
+          <option selected>1</option>
+          <option>2</option>
+          <option>3</option>
+        </select>
+      </div>
+      <button type="submit">Update</button>
+    </div>
+  </form>
+</div>
 
-<footer class="site">
+<section class="sec-tight">
+  <div class="wrap">
+    <div class="filters">
+      <div class="chips" id="chips">
+        <button class="chip on" data-filter="all" type="button">All rooms</button>
+        <button class="chip" data-filter="2" type="button">Sleeps 2</button>
+        <button class="chip" data-filter="3" type="button">Sleeps 3+</button>
+        <button class="chip" data-filter="Garden" type="button">Garden</button>
+        <button class="chip" data-filter="Courtyard" type="button">Courtyard</button>
+        <button class="chip" data-filter="Lagoon" type="button">Lagoon</button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="size">Largest first</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="label" id="resultLine" style="margin-bottom:30px">&nbsp;</p>
+
+    <div class="room-grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No room matches those filters for these dates.</div>
+  </div>
+</section>
+
+<section class="sec bg-bone" style="padding-top:clamp(46px,5.4vw,82px)">
+  <div class="wrap">
+    <div class="split">
+      <div class="left">
+        <p class="label" style="margin-bottom:22px">All four include</p>
+        <p class="serif-lede">Breakfast, the levy, and nothing worth arguing about at checkout.</p>
+      </div>
+      <div class="right">
+        <ul class="amen" style="margin-top:0;border-top:1px solid var(--ink)">
+          <li>Breakfast from six, in the garden</li>
+          <li>VAT at 7.5% and the ₦2,500 levy</li>
+          <li>Wifi at 200 Mbps, no password</li>
+          <li>Filter coffee and a kettle</li>
+          <li>Bath sheets and a cotton robe each</li>
+          <li>Daily housekeeping, turndown on request</li>
+          <li>Use of the pool, 06:00 to 22:00</li>
+          <li>Airport transfer, at cost</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="wordmark" href="index.html">The Arbour<small>Victoria Island</small></a>
-        <p style="font-size:13px;color:var(--stone);margin-top:18px;max-width:32ch">8 Bishop Oluwole Street, Victoria Island, Lagos. The grey gate, not the blue one.</p>
+        <div class="foot-brand">Maison Ad&eacute;</div>
+        <p>14 Adetokunbo Ademola Street<br>Victoria Island, Lagos</p>
+        <p style="margin-top:16px"><a href="tel:+2348000000002">+234 800 000 0002</a><br><a href="mailto:stay@maisonade.ng">stay@maisonade.ng</a></p>
       </div>
       <div>
         <h4>Stay</h4>
-        <ul>
-          <li><a href="rooms.html">Rooms</a></li>
-          <li><a href="book.html">Check dates</a></li>
-          <li><a href="index.html#house">The house</a></li>
-        </ul>
+        <p><a href="rooms.html">Rooms and rates</a><br><a href="book.html">Book a stay</a><br><a href="gallery.html">Gallery</a></p>
       </div>
       <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+2348000000002">+234 800 000 0002</a></li>
-          <li><a href="mailto:stay@thearbour.ng">stay@thearbour.ng</a></li>
-        </ul>
+        <h4>The house</h4>
+        <p><a href="house.html">About</a><br><a href="house.html#dining">Dining</a><br><a href="house.html#faq">Questions</a></p>
       </div>
       <div>
-        <h4>Hours</h4>
-        <ul>
-          <li>Reception 07:00 – 19:00</li>
-          <li>Breakfast 06:30 – 10:30</li>
-          <li>Keys after 19:00</li>
-        </ul>
+        <h4>Good to know</h4>
+        <p>Check-in 15:00<br>Check-out 11:00<br>Adults only, 14 and over</p>
       </div>
     </div>
     <div class="foot-base">
-      <span>© 2026 The Arbour</span>
-      <span>Photography via Unsplash · demo build</span>
+      <span>&copy; 2026 Maison Ad&eacute;. A demonstration build.</span>
+      <span>Lagos, Nigeria</span>
     </div>
   </div>
 </footer>
 
 <script src="assets/app.js"></script>
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { if (window.scrollY > 40) nav.classList.add('solid'); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
 </body>
 </html>
